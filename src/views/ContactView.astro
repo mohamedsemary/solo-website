@@ -14,8 +14,10 @@ const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
 const lat = s.lat ?? 24.8236, lng = s.lng ?? 46.6403;
 const bbox = `${lng - 0.012},${lat - 0.007},${lng + 0.012},${lat + 0.007}`;
 const field = 'mt-1.5 block w-full min-h-12 rounded-xl border border-[var(--border)] bg-[var(--card)] px-4 py-3 outline-none transition-colors focus:border-accent aria-[invalid=true]:border-red-500';
+const pill = 'inline-flex cursor-pointer select-none items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--card)] px-4 py-2.5 text-sm font-medium transition-colors hover:border-[var(--fg)] has-[:checked]:border-accent has-[:checked]:bg-accent has-[:checked]:text-accent-fg has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent';
+const stepNum = 'grid h-8 w-8 shrink-0 place-items-center rounded-full bg-accent text-sm text-accent-fg';
 const msgs = {
-  required: t('form.err.required'), phone: t('form.err.phone'), email: t('form.err.email'), consent: t('form.err.consent'),
+  required: t('form.err.required'), phone: t('form.err.phone'), whatsapp: t('form.err.whatsapp'), email: t('form.err.email'), consent: t('form.err.consent'),
   sending: t('form.sending'), success: t('form.success'), error: t('form.error'), notConfigured: t('form.notConfigured'), submit: t('form.submit'),
 };
 ---
@@ -27,41 +29,95 @@ const msgs = {
       <p class="lead mt-5 max-w-2xl">{t('contact.lead')}</p>
 
       <div class="mt-14 grid gap-10 lg:grid-cols-[1.5fr_1fr]">
-        <form id="lead-form" class="card space-y-5 p-6 md:p-9" novalidate data-endpoint={endpoint} data-msgs={JSON.stringify(msgs)} data-lang={lang}>
-          <div class="grid gap-5 md:grid-cols-2">
-            <label class="block font-medium">{t('form.name')} <span class="text-accent" aria-hidden="true">*</span>
-              <input name="name" required autocomplete="name" class={field} />
+        <form id="lead-form" class="card space-y-9 p-6 md:p-9" novalidate data-endpoint={endpoint} data-msgs={JSON.stringify(msgs)} data-lang={lang}>
+          <!-- 1. Your details -->
+          <fieldset class="space-y-5">
+            <legend class="mb-5 flex items-center gap-3 font-display text-lg font-bold"><span class={stepNum}>1</span>{t('form.step1')}</legend>
+            <div class="grid gap-5 md:grid-cols-2">
+              <label class="block font-medium">{t('form.name')} <span class="text-accent" aria-hidden="true">*</span>
+                <input name="name" required autocomplete="name" class={field} />
+                <span class="err mt-1 block text-sm text-red-600" aria-live="polite"></span></label>
+              <label class="block font-medium">{t('form.company')}
+                <input name="company" autocomplete="organization" class={field} /></label>
+              <label class="block font-medium">{t('form.phone')} <span class="text-accent" aria-hidden="true">*</span>
+                <input name="phone" type="tel" required dir="ltr" inputmode="tel" autocomplete="tel" placeholder="05XXXXXXXX" class:list={[field, 'text-start']} data-validate="phone" />
+                <span class="err mt-1 block text-sm text-red-600" aria-live="polite"></span></label>
+              <label class="block font-medium">{t('form.email')} <span class="text-accent" aria-hidden="true">*</span>
+                <input name="email" type="email" required dir="ltr" autocomplete="email" class:list={[field, 'text-start']} data-validate="email" />
+                <span class="err mt-1 block text-sm text-red-600" aria-live="polite"></span></label>
+            </div>
+            <div>
+              <p class="flex items-center gap-2 font-medium"><Icon name="message-circle" size={18} class="text-accent" />{t('form.whatsapp')}</p>
+              <label class="mt-2 inline-flex cursor-pointer items-center gap-2 text-[var(--fg-muted)]">
+                <input type="checkbox" name="wa_same" checked data-wa-same class="h-5 w-5 accent-[var(--fg)]" />{t('form.whatsappSame')}</label>
+              <label class="mt-3 hidden max-w-md" data-wa-field>
+                <span class="sr-only">{t('form.whatsapp')}</span>
+                <input name="whatsapp" type="tel" dir="ltr" inputmode="tel" placeholder="05XXXXXXXX / +9715XXXXXXXX" class:list={[field, 'text-start']} data-validate="whatsapp" />
+                <span class="mt-1 block text-sm text-[var(--fg-muted)]">{t('form.whatsappHint')}</span>
+                <span class="err mt-1 block text-sm text-red-600" aria-live="polite"></span></label>
+            </div>
+          </fieldset>
+
+          <!-- 2. What do you need -->
+          <fieldset class="space-y-6 border-t border-[var(--border)] pt-8">
+            <legend class="sr-only">{t('form.step2')}</legend>
+            <p class="flex items-center gap-3 font-display text-lg font-bold" aria-hidden="true"><span class={stepNum}>2</span>{t('form.step2')}</p>
+            <fieldset>
+              <legend class="font-medium">{t('form.services')} <span class="text-sm font-normal text-[var(--fg-muted)]">· {t('form.servicesHint')}</span></legend>
+              <div class="mt-3 flex flex-wrap gap-2">
+                {services.map((sv) => <label class={pill}><input type="checkbox" name="services" value={sv.slug} class="sr-only" />{pick(sv, 'title', lang)}</label>)}
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend class="font-medium">{t('form.budget')}</legend>
+              <div class="mt-3 flex flex-wrap gap-2">
+                {[1, 2, 3, 4, 0].map((n) => <label class={pill}><input type="radio" name="budget" value={`b${n}`} class="sr-only" />{t(`form.budget.${n}` as any)}</label>)}
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend class="font-medium">{t('form.timeline')}</legend>
+              <div class="mt-3 flex flex-wrap gap-2">
+                {['asap', 'month', 'quarter', 'exploring'].map((v) => <label class={pill}><input type="radio" name="timeline" value={v} class="sr-only" />{t(`form.timeline.${v}` as any)}</label>)}
+              </div>
+            </fieldset>
+            <label class="block font-medium">{t('form.message')} <span class="text-accent" aria-hidden="true">*</span>
+              <textarea name="message" required rows="5" placeholder={t('form.messagePlaceholder')} class={field}></textarea>
               <span class="err mt-1 block text-sm text-red-600" aria-live="polite"></span></label>
-            <label class="block font-medium">{t('form.company')}
-              <input name="company" autocomplete="organization" class={field} /></label>
-            <label class="block font-medium">{t('form.phone')} <span class="text-accent" aria-hidden="true">*</span>
-              <input name="phone" type="tel" required dir="ltr" inputmode="tel" autocomplete="tel" placeholder="05XXXXXXXX" class:list={[field, 'text-start']} data-validate="phone" />
-              <span class="err mt-1 block text-sm text-red-600" aria-live="polite"></span></label>
-            <label class="block font-medium">{t('form.email')} <span class="text-accent" aria-hidden="true">*</span>
-              <input name="email" type="email" required dir="ltr" autocomplete="email" class:list={[field, 'text-start']} data-validate="email" />
-              <span class="err mt-1 block text-sm text-red-600" aria-live="polite"></span></label>
-            <label class="block font-medium">{t('form.service')}
-              <select name="service" class={field}>
-                <option value="">{t('form.servicePlaceholder')}</option>
-                {services.map((sv) => <option value={sv.slug}>{pick(sv, 'title', lang)}</option>)}
+          </fieldset>
+
+          <!-- 3. How to reach you -->
+          <fieldset class="space-y-6 border-t border-[var(--border)] pt-8">
+            <legend class="sr-only">{t('form.step3')}</legend>
+            <p class="flex items-center gap-3 font-display text-lg font-bold" aria-hidden="true"><span class={stepNum}>3</span>{t('form.step3')}</p>
+            <fieldset>
+              <legend class="font-medium">{t('form.method')}</legend>
+              <div class="mt-3 flex flex-wrap gap-2">
+                {[['whatsapp', 'message-circle'], ['call', 'phone'], ['email', 'mail']].map(([v, ic], i) => <label class={pill}><input type="radio" name="contact_method" value={v} checked={i === 0} class="sr-only" /><Icon name={ic} size={16} />{t(`form.method.${v}` as any)}</label>)}
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend class="font-medium">{t('form.time')}</legend>
+              <div class="mt-3 flex flex-wrap gap-2">
+                {['morning', 'afternoon', 'evening', 'any'].map((v) => <label class={pill}><input type="radio" name="contact_time" value={v} checked={v === 'any'} class="sr-only" />{t(`form.time.${v}` as any)}</label>)}
+              </div>
+            </fieldset>
+            <label class="block max-w-md font-medium">{t('form.referral')}
+              <select name="referral" class={field}>
+                <option value="">{t('form.referralPlaceholder')}</option>
+                {['google', 'social', 'friend', 'ads', 'other'].map((v) => <option value={v}>{t(`form.referral.${v}` as any)}</option>)}
               </select></label>
-            <label class="block font-medium">{t('form.budget')}
-              <select name="budget" class={field}>
-                <option value="">{t('form.budgetPlaceholder')}</option>
-                {[1, 2, 3, 4].map((n) => <option value={`b${n}`}>{t(`form.budget.${n}` as any)}</option>)}
-              </select></label>
-          </div>
-          <label class="block font-medium">{t('form.message')} <span class="text-accent" aria-hidden="true">*</span>
-            <textarea name="message" required rows="5" class={field}></textarea>
-            <span class="err mt-1 block text-sm text-red-600" aria-live="polite"></span></label>
+          </fieldset>
+
           <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
-          <label class="flex items-start gap-3 text-[var(--fg-muted)]">
-            <input type="checkbox" name="consent" required class="mt-1.5 h-5 w-5 shrink-0 accent-[var(--fg)]" data-validate="consent" />
-            <span>{t('form.consent')}<span class="err block text-sm text-red-600" aria-live="polite"></span></span>
-          </label>
-          {turnstileKey && <div class="cf-turnstile" data-sitekey={turnstileKey} data-language={lang}></div>}
-          <button type="submit" class="btn btn-primary w-full md:w-auto">{t('form.submit')}</button>
-          <p data-status role="status" class="hidden rounded-xl p-4 font-medium"></p>
+          <div class="space-y-5 border-t border-[var(--border)] pt-8">
+            <label class="flex items-start gap-3 text-[var(--fg-muted)]">
+              <input type="checkbox" name="consent" required class="mt-1.5 h-5 w-5 shrink-0 accent-[var(--fg)]" data-validate="consent" />
+              <span>{t('form.consent')}<span class="err block text-sm text-red-600" aria-live="polite"></span></span>
+            </label>
+            {turnstileKey && <div class="cf-turnstile" data-sitekey={turnstileKey} data-language={lang}></div>}
+            <button type="submit" class="btn btn-primary w-full md:w-auto">{t('form.submit')}</button>
+            <p data-status role="status" class="hidden rounded-xl p-4 font-medium"></p>
+          </div>
         </form>
 
         <aside class="space-y-5">
@@ -99,12 +155,27 @@ const msgs = {
     const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
     const phoneRe = /^(05\d{8}|\+?9665\d{8})$/;
     const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    const waRe = /^(05\d{8}|\+?\d{9,15})$/;
+    const clean = (v: string) => v.replace(/[\s()-]/g, '');
+
+    // WhatsApp: "same as mobile" by default; unticking reveals a required field
+    const waSame = form.querySelector<HTMLInputElement>('[data-wa-same]')!;
+    const waField = form.querySelector<HTMLElement>('[data-wa-field]')!;
+    const waInput = waField.querySelector<HTMLInputElement>('input')!;
+    const syncWa = () => {
+      waField.classList.toggle('hidden', waSame.checked);
+      waInput.required = !waSame.checked;
+      if (waSame.checked) { waInput.value = ''; waInput.setAttribute('aria-invalid', 'false'); }
+      else waInput.focus();
+    };
+    waSame.addEventListener('change', syncWa);
 
     const validate = (el: HTMLInputElement | HTMLTextAreaElement): string => {
       const v = el.type === 'checkbox' ? '' : el.value.trim();
       if (el.type === 'checkbox') return (el as HTMLInputElement).checked ? '' : msgs.consent;
       if (el.required && !v) return msgs.required;
-      if (el.dataset.validate === 'phone' && v && !phoneRe.test(v.replace(/[\s-]/g, ''))) return msgs.phone;
+      if (el.dataset.validate === 'phone' && v && !phoneRe.test(clean(v))) return msgs.phone;
+      if (el.dataset.validate === 'whatsapp' && v && !waRe.test(clean(v))) return msgs.whatsapp;
       if (el.dataset.validate === 'email' && v && !emailRe.test(v)) return msgs.email;
       return '';
     };
@@ -113,8 +184,8 @@ const msgs = {
       const err = el.closest('label')?.querySelector<HTMLElement>('.err');
       if (err) err.textContent = msg;
     };
-    form.querySelectorAll<HTMLInputElement>('[required]').forEach((el) =>
-      el.addEventListener('blur', () => show(el, validate(el))));
+    form.querySelectorAll<HTMLInputElement>('[required], [data-validate]').forEach((el) =>
+      el.addEventListener('blur', () => el.required && show(el, validate(el))));
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -131,12 +202,17 @@ const msgs = {
       const endpoint = form.dataset.endpoint;
       if (!endpoint) { setStatus(msgs.notConfigured, false); return; }
 
-      const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+      const fd = new FormData(form);
+      const data = Object.fromEntries(fd.entries()) as Record<string, string>;
+      const phone = clean(data.phone || '');
       const params = new URLSearchParams(location.search);
       const payload = {
         ...data,
         consent: !!data.consent,
-        phone: (data.phone || '').replace(/[\s-]/g, ''),
+        phone,
+        whatsapp: data.wa_same ? phone : clean(data.whatsapp || ''),
+        service: fd.getAll('services').join(','),
+        services: undefined, wa_same: undefined,
         lang: form.dataset.lang,
         source_page: location.pathname,
         utm_source: params.get('utm_source'), utm_medium: params.get('utm_medium'), utm_campaign: params.get('utm_campaign'),
@@ -147,6 +223,7 @@ const msgs = {
         const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
         if (!res.ok) throw new Error(String(res.status));
         form.reset();
+        syncWa();
         setStatus(msgs.success, true);
       } catch {
         setStatus(msgs.error, false);
