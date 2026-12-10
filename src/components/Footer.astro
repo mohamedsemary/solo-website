@@ -1,0 +1,67 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import SocialIcon from './SocialIcon.astro';
+import { type Lang, useT, href } from '../i18n/ui';
+import { getSettings, getServices, pick } from '../lib/content';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const s = await getSettings();
+const services = await getServices();
+const socials = [
+  { name: 'X', icon: 'x', url: s.social_x },
+  { name: 'Instagram', icon: 'instagram', url: s.social_instagram },
+  { name: 'LinkedIn', icon: 'linkedin', url: s.social_linkedin },
+  { name: 'Snapchat', icon: 'snapchat', url: s.social_snapchat },
+  { name: 'TikTok', icon: 'tiktok', url: s.social_tiktok },
+].filter((x) => x.url) as { name: string; icon: 'x' | 'instagram' | 'linkedin' | 'snapchat' | 'tiktok'; url: string }[];
+const year = new Date().getFullYear();
+---
+<footer class="scope-dark relative overflow-hidden">
+  <div class="container-x grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+    <div>
+      <Logo variant="horizontal" color="white" height={64} />
+      <p class="mt-5 max-w-sm text-white/70">{t('footer.desc')}</p>
+      <ul class="mt-6 flex gap-2">
+        {socials.map((x) => (
+          <li><a href={x.url} aria-label={x.name} rel="noopener" target="_blank"
+                 class="grid h-11 w-11 place-items-center rounded-full border border-white/15 hover:bg-white hover:text-ink">
+            <SocialIcon name={x.icon} /></a></li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <h2 class="text-sm font-semibold text-white/50">{t('footer.services')}</h2>
+      <ul class="mt-4 space-y-2.5">
+        {services.map((sv) => <li><a href={href(lang, `/services/${sv.slug}/`)} class="text-white/80 hover:text-white">{pick(sv, 'title', lang)}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <h2 class="text-sm font-semibold text-white/50">{t('footer.company')}</h2>
+      <ul class="mt-4 space-y-2.5">
+        <li><a href={href(lang, '/about/')} class="text-white/80 hover:text-white">{t('nav.about')}</a></li>
+        <li><a href={href(lang, '/work/')} class="text-white/80 hover:text-white">{t('nav.work')}</a></li>
+        <li><a href={href(lang, '/packages/')} class="text-white/80 hover:text-white">{t('nav.packages')}</a></li>
+        <li><a href={href(lang, '/contact/')} class="text-white/80 hover:text-white">{t('nav.contact')}</a></li>
+        <li><a href={href(lang, '/privacy/')} class="text-white/80 hover:text-white">{t('footer.privacy')}</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="text-sm font-semibold text-white/50">{t('contact.info')}</h2>
+      <address class="mt-4 space-y-3 not-italic text-white/80">
+        <p class="flex gap-2.5"><Icon name="map-pin" size={18} class="mt-1 shrink-0 text-accent" />{pick(s, 'address', lang)}</p>
+        <p class="flex gap-2.5"><Icon name="phone" size={18} class="mt-1 shrink-0 text-accent" /><a dir="ltr" href={`tel:${s.phone}`} class="hover:text-white">{s.phone}</a></p>
+        <p class="flex gap-2.5"><Icon name="mail" size={18} class="mt-1 shrink-0 text-accent" /><a href={`mailto:${s.email}`} class="hover:text-white">{s.email}</a></p>
+        <p class="flex gap-2.5"><Icon name="clock" size={18} class="mt-1 shrink-0 text-accent" />{pick(s, 'hours', lang)}</p>
+      </address>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="container-x flex flex-col gap-2 py-6 text-sm text-white/50 md:flex-row md:justify-between">
+      <p>© {year} SOLO. {t('footer.rights')}</p>
+      <p dir="ltr" class="md:text-end">{t('footer.cr')}: {s.cr_number} · {t('footer.vat')}: {s.vat_number}</p>
+    </div>
+  </div>
+</footer>

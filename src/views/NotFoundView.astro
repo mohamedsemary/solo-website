@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import { type Lang, useT, href } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+---
+<Base lang={lang} title={`404 | SOLO`} description={t('404.lead')} noindex>
+  <section class="section">
+    <div class="container-x flex flex-col items-center text-center">
+      <Logo variant="mark" height={140} />
+      <p class="mt-8 font-display text-6xl text-accent" dir="ltr">404</p>
+      <h1 class="h2 mt-4">{t('404.title')}</h1>
+      <p class="lead mt-4 max-w-md">{t('404.lead')}</p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a href={href(lang, '/')} class="btn btn-primary">{t('common.backHome')}</a>
+        <a href={href(lang, '/contact/')} class="btn btn-ghost">{t('nav.contact')}</a>
+      </div>
+    </div>
+  </section>
+</Base>

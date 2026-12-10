@@ -1,0 +1,157 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import { type Lang, useT, href, neutralPath, asset } from '../i18n/ui';
+import { getSettings, pick } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  ogImage?: string;
+  noindex?: boolean;
+  /** Extra JSON-LD objects for this page */
+  jsonLd?: Record<string, unknown>[];
+  breadcrumbs?: { name: string; path: string }[];
+  /** page starts with a black hero: header starts dark */
+  darkTop?: boolean;
+}
+
+const { lang, title, description, ogImage, noindex = false, jsonLd = [], breadcrumbs, darkTop = false } = Astro.props;
+const t = useT(lang);
+const settings = await getSettings();
+const site = Astro.site!;
+const path = neutralPath(Astro.url.pathname);
+const abs = (l: Lang) => new URL(href(l, path), site).href;
+const canonical = abs(lang);
+const og = ogImage ? new URL(ogImage, site).href : settings.og_image || new URL(asset('og-default.png'), site).href;
+const orgId = new URL(asset('#organization'), site).href;
+
+const org = {
+  '@context': 'https://schema.org',
+  '@type': ['Organization', 'ProfessionalService'],
+  '@id': orgId,
+  name: settings.company_name_en || 'SOLO',
+  alternateName: settings.company_name_ar,
+  description: pick(settings, 'tagline', lang),
+  url: new URL(href(lang, '/'), site).href,
+  logo: new URL(asset('brand/mark-black.png'), site).href,
+  image: og,
+  email: settings.email,
+  telephone: settings.phone,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: lang === 'ar' ? settings.address_ar : settings.address_en,
+    addressLocality: lang === 'ar' ? 'الرياض' : 'Riyadh',
+    postalCode: '13325',
+    addressCountry: 'SA',
+  },
+  geo: settings.lat ? { '@type': 'GeoCoordinates', latitude: settings.lat, longitude: settings.lng } : undefined,
+  openingHoursSpecification: [{
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'],
+    opens: '09:00', closes: '18:00',
+  }],
+  areaServed: { '@type': 'Country', name: 'Saudi Arabia' },
+  sameAs: [settings.social_x, settings.social_instagram, settings.social_linkedin, settings.social_snapchat, settings.social_tiktok].filter((s) => s && s !== '#'),
+};
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'SOLO',
+  url: new URL(href(lang, '/'), site).href,
+  inLanguage: lang === 'ar' ? 'ar-SA' : 'en',
+  publisher: { '@id': orgId },
+};
+const crumbLd = breadcrumbs && {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [{ name: t('nav.home'), path: '/' }, ...breadcrumbs].map((b, i) => ({
+    '@type': 'ListItem', position: i + 1, name: b.name, item: new URL(href(lang, b.path), site).href,
+  })),
+};
+const ld = [org, website, ...(crumbLd ? [crumbLd] : []), ...jsonLd];
+---
+<!doctype html>
+<html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="ar-SA" href={abs('ar')} />
+    <link rel="alternate" hreflang="en" href={abs('en')} />
+    <link rel="alternate" hreflang="x-default" href={abs('ar')} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SOLO" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={lang === 'ar' ? 'ar_SA' : 'en_US'} />
+    <meta property="og:locale:alternate" content={lang === 'ar' ? 'en_US' : 'ar_SA'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={og} />
+
+        <link rel="icon" href={asset('favicon-32.png')} sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />
+    <link rel="manifest" href={asset('site.webmanifest')} />
+    <meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+    <link rel="sitemap" href={asset('sitemap-index.xml')} />
+
+    <script is:inline>
+      (function () {
+        document.documentElement.classList.add('js');
+        try {
+          var s = localStorage.getItem('theme');
+          var dark = s ? s === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (dark) document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
+    {ld.map((obj) => <script type="application/ld+json" set:html={JSON.stringify(obj)} />)}
+  </head>
+  <body class="min-h-dvh flex flex-col">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-[100] btn btn-primary">{t('skip')}</a>
+    <Header lang={lang} darkTop={darkTop} />
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <WhatsAppButton lang={lang} />
+    <script>
+      // Scroll reveal + stat counters
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          const el = e.target as HTMLElement;
+          el.classList.add('is-visible');
+          if (el.dataset.count && !reduce) {
+            const end = Number(el.dataset.count);
+            const start = performance.now();
+            const dur = 1400;
+            const tick = (now: number) => {
+              const p = Math.min(1, (now - start) / dur);
+              el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))).toLocaleString('en-US');
+              if (p < 1) requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+          }
+          io.unobserve(el);
+        }
+      }, { threshold: 0.15 });
+      document.querySelectorAll('.reveal, .reveal-words, [data-count]').forEach((el) => io.observe(el));
+    </script>
+  </body>
+</html>

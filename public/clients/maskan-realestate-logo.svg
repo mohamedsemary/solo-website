@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 96" width="300" height="96"><g><g transform="translate(0 4) scale(1.1)"><path d="M10 30 L32 12 L54 30" fill="none" stroke="#0E3B47" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 28 V52 H47 V28" fill="none" stroke="#0E3B47" stroke-width="6" stroke-linejoin="round"/><rect x="27" y="36" width="10" height="16" rx="2" fill="#3FB3A3"/></g>
+    <text x="86" y="44" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="800" letter-spacing="3" fill="#0E3B47">MASKAN</text>
+    <text x="88" y="64" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="5" fill="#0E3B47" opacity=".7">REAL ESTATE</text>
+    <text x="88" y="86" font-family="'Segoe UI', Tahoma, Arial, sans-serif" font-size="14" font-weight="600" fill="#0E3B47" opacity=".85" direction="rtl" text-anchor="end">مسكن العقارية</text>
+  </g></svg>

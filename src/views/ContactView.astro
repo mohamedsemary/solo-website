@@ -1,0 +1,159 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { type Lang, useT } from '../i18n/ui';
+import { getSettings, getServices, getPageSeo, pick } from '../lib/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const seo = await getPageSeo('contact');
+const s = await getSettings();
+const services = await getServices();
+const endpoint = import.meta.env.PUBLIC_LEAD_ENDPOINT ?? '';
+const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
+const lat = s.lat ?? 24.8236, lng = s.lng ?? 46.6403;
+const bbox = `${lng - 0.012},${lat - 0.007},${lng + 0.012},${lat + 0.007}`;
+const field = 'mt-1.5 block w-full min-h-12 rounded-xl border border-[var(--border)] bg-[var(--card)] px-4 py-3 outline-none transition-colors focus:border-accent aria-[invalid=true]:border-red-500';
+const msgs = {
+  required: t('form.err.required'), phone: t('form.err.phone'), email: t('form.err.email'), consent: t('form.err.consent'),
+  sending: t('form.sending'), success: t('form.success'), error: t('form.error'), notConfigured: t('form.notConfigured'), submit: t('form.submit'),
+};
+---
+<Base lang={lang} title={pick(seo, 'meta_title', lang)} description={pick(seo, 'meta_description', lang)} breadcrumbs={[{ name: t('nav.contact'), path: '/contact/' }]}>
+  <section class="section">
+    <div class="container-x">
+      <p class="eyebrow">{t('nav.contact')}</p>
+      <h1 class="h1 mt-4 max-w-3xl">{t('contact.title')}</h1>
+      <p class="lead mt-5 max-w-2xl">{t('contact.lead')}</p>
+
+      <div class="mt-14 grid gap-10 lg:grid-cols-[1.5fr_1fr]">
+        <form id="lead-form" class="card space-y-5 p-6 md:p-9" novalidate data-endpoint={endpoint} data-msgs={JSON.stringify(msgs)} data-lang={lang}>
+          <div class="grid gap-5 md:grid-cols-2">
+            <label class="block font-medium">{t('form.name')} <span class="text-accent" aria-hidden="true">*</span>
+              <input name="name" required autocomplete="name" class={field} />
+              <span class="err mt-1 block text-sm text-red-600" aria-live="polite"></span></label>
+            <label class="block font-medium">{t('form.company')}
+              <input name="company" autocomplete="organization" class={field} /></label>
+            <label class="block font-medium">{t('form.phone')} <span class="text-accent" aria-hidden="true">*</span>
+              <input name="phone" type="tel" required dir="ltr" inputmode="tel" autocomplete="tel" placeholder="05XXXXXXXX" class:list={[field, 'text-start']} data-validate="phone" />
+              <span class="err mt-1 block text-sm text-red-600" aria-live="polite"></span></label>
+            <label class="block font-medium">{t('form.email')} <span class="text-accent" aria-hidden="true">*</span>
+              <input name="email" type="email" required dir="ltr" autocomplete="email" class:list={[field, 'text-start']} data-validate="email" />
+              <span class="err mt-1 block text-sm text-red-600" aria-live="polite"></span></label>
+            <label class="block font-medium">{t('form.service')}
+              <select name="service" class={field}>
+                <option value="">{t('form.servicePlaceholder')}</option>
+                {services.map((sv) => <option value={sv.slug}>{pick(sv, 'title', lang)}</option>)}
+              </select></label>
+            <label class="block font-medium">{t('form.budget')}
+              <select name="budget" class={field}>
+                <option value="">{t('form.budgetPlaceholder')}</option>
+                {[1, 2, 3, 4].map((n) => <option value={`b${n}`}>{t(`form.budget.${n}` as any)}</option>)}
+              </select></label>
+          </div>
+          <label class="block font-medium">{t('form.message')} <span class="text-accent" aria-hidden="true">*</span>
+            <textarea name="message" required rows="5" class={field}></textarea>
+            <span class="err mt-1 block text-sm text-red-600" aria-live="polite"></span></label>
+          <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+          <label class="flex items-start gap-3 text-[var(--fg-muted)]">
+            <input type="checkbox" name="consent" required class="mt-1.5 h-5 w-5 shrink-0 accent-[var(--fg)]" data-validate="consent" />
+            <span>{t('form.consent')}<span class="err block text-sm text-red-600" aria-live="polite"></span></span>
+          </label>
+          {turnstileKey && <div class="cf-turnstile" data-sitekey={turnstileKey} data-language={lang}></div>}
+          <button type="submit" class="btn btn-primary w-full md:w-auto">{t('form.submit')}</button>
+          <p data-status role="status" class="hidden rounded-xl p-4 font-medium"></p>
+        </form>
+
+        <aside class="space-y-5">
+          <div class="card p-7">
+            <h2 class="text-lg font-bold">{t('contact.info')}</h2>
+            <dl class="mt-5 space-y-4">
+              <div class="flex gap-3"><Icon name="map-pin" size={20} class="mt-1 shrink-0 text-accent" /><div><dt class="text-sm text-[var(--fg-muted)]">{t('contact.address')}</dt><dd>{pick(s, 'address', lang)}</dd></div></div>
+              <div class="flex gap-3"><Icon name="phone" size={20} class="mt-1 shrink-0 text-accent" /><div><dt class="text-sm text-[var(--fg-muted)]">{t('contact.phone')}</dt><dd><a dir="ltr" href={`tel:${s.phone}`} class="hover:text-accent">{s.phone}</a></dd></div></div>
+              <div class="flex gap-3"><Icon name="mail" size={20} class="mt-1 shrink-0 text-accent" /><div><dt class="text-sm text-[var(--fg-muted)]">{t('contact.email')}</dt><dd><a href={`mailto:${s.email}`} class="hover:text-accent">{s.email}</a></dd></div></div>
+              <div class="flex gap-3"><Icon name="clock" size={20} class="mt-1 shrink-0 text-accent" /><div><dt class="text-sm text-[var(--fg-muted)]">{t('contact.hours')}</dt><dd>{pick(s, 'hours', lang)}</dd></div></div>
+            </dl>
+            <div class="mt-6 flex flex-wrap gap-2">
+              {s.whatsapp && <a href={`https://wa.me/${s.whatsapp}`} target="_blank" rel="noopener" class="btn btn-primary !min-h-11 !py-2 text-sm"><Icon name="message-circle" size={18} />{t('common.whatsapp')}</a>}
+              <a href={`tel:${s.phone}`} class="btn btn-ghost !min-h-11 !py-2 text-sm"><Icon name="phone" size={18} />{t('common.call')}</a>
+            </div>
+          </div>
+          <div class="card overflow-hidden">
+            <iframe title={t('contact.address')} loading="lazy" class="h-64 w-full border-0 dark:invert dark:hue-rotate-180"
+              src={`https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${lat},${lng}`}></iframe>
+            <a href={`https://www.google.com/maps/search/?api=1&query=${lat},${lng}`} target="_blank" rel="noopener" class="flex items-center gap-2 p-4 font-semibold text-accent">
+              <Icon name="external-link" size={18} />{t('contact.openMaps')}</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+  {turnstileKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+</Base>
+
+<script>
+  const form = document.getElementById('lead-form') as HTMLFormElement | null;
+  if (form) {
+    const msgs = JSON.parse(form.dataset.msgs!);
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    const phoneRe = /^(05\d{8}|\+?9665\d{8})$/;
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    const validate = (el: HTMLInputElement | HTMLTextAreaElement): string => {
+      const v = el.type === 'checkbox' ? '' : el.value.trim();
+      if (el.type === 'checkbox') return (el as HTMLInputElement).checked ? '' : msgs.consent;
+      if (el.required && !v) return msgs.required;
+      if (el.dataset.validate === 'phone' && v && !phoneRe.test(v.replace(/[\s-]/g, ''))) return msgs.phone;
+      if (el.dataset.validate === 'email' && v && !emailRe.test(v)) return msgs.email;
+      return '';
+    };
+    const show = (el: HTMLElement, msg: string) => {
+      el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      const err = el.closest('label')?.querySelector<HTMLElement>('.err');
+      if (err) err.textContent = msg;
+    };
+    form.querySelectorAll<HTMLInputElement>('[required]').forEach((el) =>
+      el.addEventListener('blur', () => show(el, validate(el))));
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      let firstBad: HTMLElement | null = null;
+      form.querySelectorAll<HTMLInputElement>('[required]').forEach((el) => {
+        const m = validate(el); show(el, m); if (m && !firstBad) firstBad = el;
+      });
+      if (firstBad) { (firstBad as HTMLElement).focus(); return; }
+
+      const setStatus = (msg: string, ok: boolean) => {
+        status.textContent = msg;
+        status.className = `rounded-xl p-4 font-medium ${ok ? 'bg-green-500/10 text-green-700 dark:text-green-400' : 'bg-red-500/10 text-red-700 dark:text-red-400'}`;
+      };
+      const endpoint = form.dataset.endpoint;
+      if (!endpoint) { setStatus(msgs.notConfigured, false); return; }
+
+      const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+      const params = new URLSearchParams(location.search);
+      const payload = {
+        ...data,
+        consent: !!data.consent,
+        phone: (data.phone || '').replace(/[\s-]/g, ''),
+        lang: form.dataset.lang,
+        source_page: location.pathname,
+        utm_source: params.get('utm_source'), utm_medium: params.get('utm_medium'), utm_campaign: params.get('utm_campaign'),
+        turnstile_token: data['cf-turnstile-response'],
+      };
+      btn.disabled = true; btn.textContent = msgs.sending;
+      try {
+        const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        setStatus(msgs.success, true);
+      } catch {
+        setStatus(msgs.error, false);
+      } finally {
+        btn.disabled = false; btn.textContent = msgs.submit;
+        (window as any).turnstile?.reset?.();
+      }
+    });
+  }
+</script>

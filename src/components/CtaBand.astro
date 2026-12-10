@@ -1,0 +1,29 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { type Lang, useT, href } from '../i18n/ui';
+import { getSection, getSettings, pick, hl } from '../lib/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const section = await getSection('cta');
+const s = await getSettings();
+---
+{section && (
+  <section class="px-[clamp(1rem,4vw,2rem)] py-[clamp(3rem,6vw,5rem)]">
+    <div class="scope-dark grain relative mx-auto max-w-[1240px] overflow-hidden rounded-[32px] px-7 py-14 md:px-16 md:py-20">
+      <div class="grid-bg absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_at_80%_50%,#000,transparent_70%)]" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute -bottom-10 -end-10 hidden opacity-[0.12] md:block float" aria-hidden="true">
+        <Logo variant="mark" color="white" height={380} />
+      </div>
+      <div class="relative max-w-2xl">
+        <h2 class="h2 reveal" set:html={hl(pick(section, 'title', lang))} />
+        <p class="reveal mt-5 text-lg text-[var(--fg-muted)]">{pick(section, 'subtitle', lang)}</p>
+        <div class="reveal mt-9 flex flex-wrap gap-3">
+          <a href={href(lang, section.cta_url || '/contact/')} class="btn btn-primary">{pick(section, 'cta_label', lang) || t('nav.cta')}<Icon name="arrow-up-right" size={18} class="flip-rtl" /></a>
+          {s.whatsapp && <a href={`https://wa.me/${s.whatsapp}`} target="_blank" rel="noopener" class="btn btn-ghost"><Icon name="message-circle" size={18} />{t('common.whatsapp')}</a>}
+        </div>
+      </div>
+    </div>
+  </section>
+)}

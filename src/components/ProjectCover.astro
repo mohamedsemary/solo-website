@@ -1,0 +1,30 @@
+---
+import { asset } from '../i18n/ui';
+// Abstract on-brand cover used when a project has no uploaded image.
+interface Props { seed: string; category: string; label?: string; class?: string; image?: string; alt?: string }
+const { seed, category, label = '', class: cls = '', image, alt = '' } = Astro.props;
+const palettes: Record<string, [string, string]> = {
+  marketing: ['#0A0A0A', '#FFFFFF'],
+  web: ['#1A1A1A', '#FFFFFF'],
+  apps: ['#2A2A2A', '#FFFFFF'],
+  branding: ['#EDEDEA', '#0A0A0A'],
+};
+const [bg, fg] = palettes[category] ?? palettes.web;
+let h = 0;
+for (const c of seed) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+const offset = (h % 120) - 60;
+const light = category === 'branding';
+---
+{image ? (
+  <img src={image} alt={alt} loading="lazy" decoding="async" class:list={['h-full w-full object-cover', cls]} />
+) : (
+  <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" class:list={['h-full w-full', cls]} role="img" aria-label={alt || label}>
+    <rect width="400" height="260" fill={bg} />
+    <g stroke={fg} stroke-width="1" opacity="0.25">
+      {Array.from({ length: 18 }, (_, i) => <line x1={-100 + i * 34 + offset} y1="300" x2={60 + i * 34 + offset} y2="-20" />)}
+    </g>
+    <image href={asset(`brand/mark-${light ? 'black' : 'white'}.webp`)} x={135 + offset / 3} y="65" width="130" height="131" opacity="0.95" />
+    <circle cx={60 + (h % 50)} cy="210" r="5" fill="none" stroke={light ? '#0A0A0A' : '#fff'} stroke-width="2" opacity="0.6" />
+    <circle cx={340 - (h % 40)} cy="50" r="5" fill="none" stroke={light ? '#0A0A0A' : '#fff'} stroke-width="2" opacity="0.6" />
+  </svg>
+)}

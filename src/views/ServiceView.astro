@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { type Lang, useT, href } from '../i18n/ui';
+import { type Service, getServices, getProjects, getFaqs, getSettings, pick } from '../lib/content';
+interface Props { lang: Lang; service: Service }
+const { lang, service: s } = Astro.props;
+const t = useT(lang);
+const title = pick(s, 'title', lang);
+const others = (await getServices()).filter((x) => x.slug !== s.slug).slice(0, 3);
+const related = (await getProjects()).filter((p) => p.service_slugs.includes(s.slug)).slice(0, 3);
+const faqs = await getFaqs(s.slug);
+const settings = await getSettings();
+const serviceLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: title,
+  description: pick(s, 'short', lang),
+  serviceType: title,
+  provider: { '@type': 'ProfessionalService', name: settings.company_name_en || 'SOLO' },
+  areaServed: { '@type': 'Country', name: 'Saudi Arabia' },
+};
+---
+<Base lang={lang}
+  title={pick(s, 'meta_title', lang) || `${title} | SOLO`}
+  description={pick(s, 'meta_description', lang) || pick(s, 'short', lang)}
+  breadcrumbs={[{ name: t('nav.services'), path: '/services/' }, { name: title, path: `/services/${s.slug}/` }]}
+  jsonLd={[serviceLd]}>
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0 grid-bg opacity-50 [mask-image:linear-gradient(to_bottom,black,transparent)]" aria-hidden="true"></div>
+    <div class="container-x relative pb-12 pt-12 md:pt-20">
+      <nav aria-label="breadcrumb" class="text-sm text-[var(--fg-muted)]">
+        <a href={href(lang, '/services/')} class="hover:text-accent">{t('nav.services')}</a> <span aria-hidden="true">/</span> <span aria-current="page">{title}</span>
+      </nav>
+      <span class="mt-8 grid h-14 w-14 place-items-center rounded-2xl bg-accent text-accent-fg"><Icon name={s.icon} size={28} /></span>
+      <h1 class="h1 mt-6 max-w-3xl">{title}</h1>
+      <p class="lead mt-5 max-w-2xl">{pick(s, 'short', lang)}</p>
+      <a href={href(lang, '/contact/')} class="btn btn-primary mt-8">{t('nav.cta')}</a>
+    </div>
+  </section>
+
+  <section class="section pt-8">
+    <div class="container-x grid gap-12 lg:grid-cols-[1.5fr_1fr]">
+      <div class="prose-solo text-lg reveal"><Fragment set:html={pick(s, 'body', lang)} /></div>
+      <aside class="card reveal p-7">
+        <h2 class="text-lg font-bold">{t('common.whatYouGet')}</h2>
+        <ul class="mt-5 space-y-3">
+          {pick(s, 'features', lang).map((f: string) => (
+            <li class="flex gap-2.5"><Icon name="check" size={20} class="mt-0.5 shrink-0 text-accent" />{f}</li>
+          ))}
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="section bg-[var(--bg-alt)]">
+      <div class="container-x">
+        <h2 class="h2 reveal">{t('common.relatedWork')}</h2>
+        <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{related.map((p) => <ProjectCard project={p} lang={lang} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <Faq lang={lang} title={lang === 'ar' ? 'أسئلة عن الخدمة' : 'Questions about this service'} faqs={faqs} />
+
+  <section class="section">
+    <div class="container-x">
+      <h2 class="h2 reveal">{t('common.otherServices')}</h2>
+      <ul class="mt-10 grid gap-5 md:grid-cols-3">
+        {others.map((o) => (
+          <li class="reveal"><a href={href(lang, `/services/${o.slug}/`)} class="card card-hover flex h-full items-center gap-4 p-6">
+            <Icon name={o.icon} size={24} class="text-accent" /><span class="font-bold">{pick(o, 'title', lang)}</span>
+          </a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <CtaBand lang={lang} />
+</Base>

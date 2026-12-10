@@ -1,0 +1,22 @@
+---
+import SectionHead from '../SectionHead.astro';
+import WorkGrid from '../WorkGrid.astro';
+import Icon from '../Icon.astro';
+import { type Lang, useT, href } from '../../i18n/ui';
+import { type Section, getProjects, pick } from '../../lib/content';
+interface Props { lang: Lang; section: Section }
+const { lang, section } = Astro.props;
+const t = useT(lang);
+const projects = (await getProjects()).slice(0, 6);
+---
+<section id="work" class="section bg-[var(--bg-alt)]">
+  <div class="container-x">
+    <div class="mb-10 flex flex-wrap items-end justify-between gap-6">
+      <SectionHead eyebrow={t('nav.work')} title={pick(section, 'title', lang)} subtitle={pick(section, 'subtitle', lang)} />
+      {section.cta_url && (
+        <a href={href(lang, section.cta_url)} class="btn btn-ghost">{pick(section, 'cta_label', lang)} <Icon name="arrow-right" size={18} class="flip-rtl" /></a>
+      )}
+    </div>
+    <WorkGrid lang={lang} projects={projects} />
+  </div>
+</section>

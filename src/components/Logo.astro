@@ -1,0 +1,45 @@
+---
+// The ORIGINAL SOLO logo files (extracted from the brand source images by scripts/extract-logo.mjs).
+import { asset } from '../i18n/ui';
+
+type Variant = 'mark' | 'horizontal' | 'vertical' | 'wordmark' | 'solo' | 'compact';
+interface Props {
+  /** compact = mark | SOLO (no tagline), like the monochrome lockup on the brand board */
+  variant?: Variant;
+  /** auto = black on light theme, white on dark theme / dark sections */
+  color?: 'auto' | 'black' | 'white';
+  height?: number;
+  class?: string;
+  alt?: string;
+  eager?: boolean;
+}
+const { variant = 'horizontal', color = 'auto', height = 40, class: cls = '', alt = 'SOLO', eager = false } = Astro.props;
+const ratio: Record<Exclude<Variant, 'compact'>, number> = {
+  mark: 618 / 624, horizontal: 809 / 235, vertical: 430 / 591, wordmark: 498 / 124, solo: 498 / 87,
+};
+
+function img(v: Exclude<Variant, 'compact'>, h: number, a: string) {
+  const width = Math.round(h * ratio[v]);
+  return { v, width, height: h, alt: a };
+}
+const parts = variant === 'compact'
+  ? [img('mark', height, alt), img('solo', Math.round(height * 0.42), '')]
+  : [img(variant, height, alt)];
+const src = (v: string, c: 'black' | 'white') => asset(`brand/${v}-${c}.webp`);
+const loading = eager ? 'eager' : 'lazy';
+---
+<span dir="ltr" class:list={['inline-flex shrink-0 items-center', variant === 'compact' && 'gap-3', cls]}>
+  {parts.map((p, i) => (
+    <>
+      {variant === 'compact' && i === 1 && <span class="w-px self-stretch bg-current opacity-60 my-1.5" aria-hidden="true"></span>}
+      {color === 'auto' ? (
+        <span class="inline-block" style={`width:${p.width}px;height:${p.height}px`}>
+          <img src={src(p.v, 'black')} width={p.width} height={p.height} alt={p.alt} loading={loading} decoding="async" draggable="false" class="h-full w-full dark:hidden [.scope-dark_&]:hidden" />
+          <img src={src(p.v, 'white')} width={p.width} height={p.height} alt="" aria-hidden="true" loading={loading} decoding="async" draggable="false" class="hidden h-full w-full dark:block [.scope-dark_&]:block" />
+        </span>
+      ) : (
+        <img src={src(p.v, color)} width={p.width} height={p.height} alt={p.alt} loading={loading} decoding="async" draggable="false" style={`width:${p.width}px;height:${p.height}px`} />
+      )}
+    </>
+  ))}
+</span>

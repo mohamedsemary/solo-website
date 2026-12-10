@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import { type Lang, useT } from '../i18n/ui';
+import { getSettings, getPageSeo, pick } from '../lib/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const seo = await getPageSeo('privacy');
+const s = await getSettings();
+const ar = lang === 'ar';
+const updated = '2026-12-09';
+---
+<Base lang={lang} title={pick(seo, 'meta_title', lang)} description={pick(seo, 'meta_description', lang)} breadcrumbs={[{ name: t('privacy.title'), path: '/privacy/' }]}>
+  <article class="section">
+    <div class="container-x max-w-3xl prose-solo text-lg">
+      <h1 class="h1">{t('privacy.title')}</h1>
+      <p class="text-sm text-[var(--fg-muted)]">{ar ? 'آخر تحديث' : 'Last updated'}: <time datetime={updated}>{updated}</time></p>
+      {ar ? (
+        <>
+          <p>نحترم في سولو خصوصيتك، ونلتزم بحماية بياناتك الشخصية وفق نظام حماية البيانات الشخصية في المملكة العربية السعودية.</p>
+          <h2 class="h3 mt-10">وش البيانات اللي نجمعها؟</h2>
+          <p>البيانات اللي ترسلها لنا بنفسك عبر نموذج التواصل: الاسم، الشركة، الجوال، البريد، والخدمة المطلوبة ورسالتك. ونجمع بيانات استخدام عامة ومجهولة لتحسين الموقع.</p>
+          <h2 class="h3 mt-10">كيف نستخدمها؟</h2>
+          <p>نستخدمها بس عشان نرد على طلبك ونقدم لك الخدمة. ما نبيع بياناتك ولا نشاركها مع أي طرف ثالث إلا مزودي الخدمات التقنية اللي نحتاجهم لتشغيل الموقع، وبالقدر اللازم فقط.</p>
+          <h2 class="h3 mt-10">حقوقك</h2>
+          <p>لك الحق تطلب الاطلاع على بياناتك أو تصحيحها أو حذفها في أي وقت. تواصل معنا على <a class="text-accent" href={`mailto:${s.email}`}>{s.email}</a>.</p>
+          <h2 class="h3 mt-10">حماية البيانات</h2>
+          <p>نحفظ البيانات على خوادم آمنة مع صلاحيات وصول محدودة لفريقنا فقط.</p>
+        </>
+      ) : (
+        <>
+          <p>At SOLO we respect your privacy and protect your personal data in line with Saudi Arabia's Personal Data Protection Law (PDPL).</p>
+          <h2 class="h3 mt-10">What data do we collect?</h2>
+          <p>The details you send us through the contact form: name, company, phone, email, requested service and message. We also collect general, anonymous usage data to improve the site.</p>
+          <h2 class="h3 mt-10">How do we use it?</h2>
+          <p>Only to respond to your request and provide our services. We never sell your data or share it with third parties, except the technical providers needed to run the site, and only as necessary.</p>
+          <h2 class="h3 mt-10">Your rights</h2>
+          <p>You may request access to, correction of, or deletion of your data at any time. Contact us at <a class="text-accent" href={`mailto:${s.email}`}>{s.email}</a>.</p>
+          <h2 class="h3 mt-10">Data protection</h2>
+          <p>Data is stored on secure servers with access restricted to our team.</p>
+        </>
+      )}
+    </div>
+  </article>
+</Base>

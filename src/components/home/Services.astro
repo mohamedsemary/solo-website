@@ -1,0 +1,31 @@
+---
+import SectionHead from '../SectionHead.astro';
+import Icon from '../Icon.astro';
+import { type Lang, useT, href } from '../../i18n/ui';
+import { type Section, getServices, pick } from '../../lib/content';
+interface Props { lang: Lang; section: Section; headingAs?: 'h1' | 'h2' }
+const { lang, section, headingAs = 'h2' } = Astro.props;
+const t = useT(lang);
+const services = await getServices();
+---
+<section id="services" class="section">
+  <div class="container-x">
+    <SectionHead as={headingAs} eyebrow={t('nav.services')} title={pick(section, 'title', lang)} subtitle={pick(section, 'subtitle', lang)} />
+    <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {services.map((s) => (
+        <li class="reveal">
+          <a href={href(lang, `/services/${s.slug}/`)} class="card card-hover group flex h-full flex-col p-7">
+            <span class="grid h-12 w-12 place-items-center rounded-xl bg-accent/10 text-accent transition-colors group-hover:bg-accent group-hover:text-accent-fg">
+              <Icon name={s.icon} size={24} />
+            </span>
+            <h3 class="h3 mt-6">{pick(s, 'title', lang)}</h3>
+            <p class="mt-2 flex-1 text-[var(--fg-muted)]">{pick(s, 'short', lang)}</p>
+            <span class="mt-6 inline-flex items-center gap-1.5 font-semibold text-accent">
+              {t('common.learnMore')} <Icon name="arrow-right" size={18} class="flip-rtl transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

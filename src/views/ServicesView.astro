@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Services from '../components/home/Services.astro';
+import Process from '../components/home/Process.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { type Lang, useT } from '../i18n/ui';
+import { getSection, getPageSeo, pick } from '../lib/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const seo = await getPageSeo('services');
+const section = (await getSection('services'))!;
+const process = await getSection('process');
+---
+<Base lang={lang} title={pick(seo, 'meta_title', lang)} description={pick(seo, 'meta_description', lang)} breadcrumbs={[{ name: t('nav.services'), path: '/services/' }]}>
+  <Services lang={lang} section={section} headingAs="h1" />
+  {process && <div class="bg-[var(--bg-alt)]"><Process lang={lang} section={process} /></div>}
+  <CtaBand lang={lang} />
+</Base>

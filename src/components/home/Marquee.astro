@@ -1,0 +1,21 @@
+---
+import type { Lang } from '../../i18n/ui';
+import { getServices, pick } from '../../lib/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const words = (await getServices()).map((s) => pick(s, 'title', lang) as string);
+---
+<div class="border-y border-[var(--border)] bg-[var(--bg)] py-7" aria-hidden="true">
+  <div class="marquee">
+    {[0, 1].map(() => (
+      <div class="marquee__track">
+        {words.map((w, i) => (
+          <span class:list={['flex items-center gap-12 whitespace-nowrap font-display text-2xl md:text-4xl', i % 2 ? 'text-transparent [-webkit-text-stroke:1px_var(--fg)]' : '']}>
+            {w}
+            <svg width="22" height="22" viewBox="0 0 24 24" class="shrink-0"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5Z" fill="currentColor" /></svg>
+          </span>
+        ))}
+      </div>
+    ))}
+  </div>
+</div>

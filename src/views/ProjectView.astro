@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCover from '../components/ProjectCover.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { type Lang, useT, href, media } from '../i18n/ui';
+import { type Project, getProjects, getServices, pick } from '../lib/content';
+interface Props { lang: Lang; project: Project }
+const { lang, project: p } = Astro.props;
+const t = useT(lang);
+const name = pick(p, 'client_name', lang);
+const services = (await getServices()).filter((s) => p.service_slugs.includes(s.slug));
+const more = (await getProjects()).filter((x) => x.slug !== p.slug).slice(0, 3);
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name,
+  abstract: pick(p, 'summary', lang),
+  dateCreated: p.year ? String(p.year) : undefined,
+  creator: { '@type': 'Organization', name: 'SOLO' },
+  inLanguage: lang === 'ar' ? 'ar-SA' : 'en',
+};
+const blocks = [
+  { k: 'challenge', icon: 'target' },
+  { k: 'solution', icon: 'lightbulb' },
+  { k: 'results', icon: 'trending-up' },
+] as const;
+---
+<Base lang={lang}
+  title={pick(p, 'meta_title', lang) || `${name} | SOLO`}
+  description={pick(p, 'meta_description', lang) || pick(p, 'summary', lang)}
+  ogImage={undefined}
+  breadcrumbs={[{ name: t('nav.work'), path: '/work/' }, { name, path: `/work/${p.slug}/` }]}
+  jsonLd={[ld]}>
+  <section class="container-x pt-12 md:pt-20">
+    <nav aria-label="breadcrumb" class="text-sm text-[var(--fg-muted)]">
+      <a href={href(lang, '/work/')} class="hover:text-accent">{t('nav.work')}</a> <span aria-hidden="true">/</span> <span aria-current="page">{name}</span>
+    </nav>
+    {p.client_logo && <img src={media(p.client_logo)} alt="" width="200" height="64" class="mt-8 h-14 w-auto dark:rounded-xl dark:bg-white dark:px-3 dark:py-1.5" />}
+    <p class="eyebrow mt-6">{t(`cat.${p.category}` as any)}</p>
+    <h1 class="h1 mt-3 max-w-3xl">{name}</h1>
+    <p class="lead mt-5 max-w-2xl">{pick(p, 'summary', lang)}</p>
+    <dl class="mt-10 grid grid-cols-2 gap-6 border-y border-[var(--border)] py-6 md:grid-cols-4">
+      <div><dt class="text-sm text-[var(--fg-muted)]">{t('project.client')}</dt><dd class="mt-1 font-bold">{name}</dd></div>
+      {p.year && <div><dt class="text-sm text-[var(--fg-muted)]">{t('project.year')}</dt><dd class="mt-1 font-bold">{p.year}</dd></div>}
+      <div class="col-span-2"><dt class="text-sm text-[var(--fg-muted)]">{t('project.services')}</dt>
+        <dd class="mt-1 flex flex-wrap gap-x-3 font-bold">{services.map((s) => <a href={href(lang, `/services/${s.slug}/`)} class="hover:text-accent">{pick(s, 'title', lang)}</a>)}</dd></div>
+    </dl>
+    <div class="mt-10 aspect-[16/10] overflow-hidden rounded-[var(--radius-card)] border border-[var(--border)]">
+      <ProjectCover seed={p.slug} category={p.category} image={p.cover_image ? media(p.cover_image) : undefined} alt={name} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-x grid gap-12 lg:grid-cols-[1.6fr_1fr]">
+      <div class="space-y-12">
+        {blocks.map((b) => (
+          <div class="reveal">
+            <h2 class="flex items-center gap-3 text-2xl font-bold"><Icon name={b.icon} size={26} class="text-accent" />{t(`project.${b.k}`)}</h2>
+            <div class="prose-solo mt-3 text-lg text-[var(--fg-muted)]"><Fragment set:html={pick(p, b.k, lang)} /></div>
+          </div>
+        ))}
+      </div>
+      <aside class="lg:sticky lg:top-28 lg:self-start">
+        <div class="card reveal scope-dark p-8">
+          <Icon name="trending-up" size={28} />
+          <p class="mt-4 text-3xl font-bold" dir="auto">{pick(p, 'key_result', lang)}</p>
+        </div>
+        {p.project_url && <a href={p.project_url} target="_blank" rel="noopener" class="btn btn-ghost mt-4 w-full">{t('project.visit')} <Icon name="external-link" size={18} /></a>}
+      </aside>
+    </div>
+  </section>
+
+  {more.length > 0 && (
+    <section class="section bg-[var(--bg-alt)]">
+      <div class="container-x">
+        <h2 class="h2 reveal">{lang === 'ar' ? 'مشاريع ثانية' : 'More projects'}</h2>
+        <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{more.map((x) => <ProjectCard project={x} lang={lang} />)}</div>
+      </div>
+    </section>
+  )}
+  <CtaBand lang={lang} />
+</Base>

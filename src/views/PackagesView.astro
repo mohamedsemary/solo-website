@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Packages from '../components/home/Packages.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { type Lang, useT } from '../i18n/ui';
+import { getSection, getFaqs, getPageSeo, getPackages, pick } from '../lib/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const seo = await getPageSeo('packages');
+const section = (await getSection('packages'))!;
+const faqs = await getFaqs('home');
+const packages = await getPackages();
+const offersLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'OfferCatalog',
+  name: t('nav.packages'),
+  itemListElement: packages.filter((p) => p.price).map((p) => ({
+    '@type': 'Offer',
+    name: pick(p, 'name', lang),
+    description: pick(p, 'tagline', lang),
+    price: p.price,
+    priceCurrency: 'SAR',
+  })),
+}];
+---
+<Base lang={lang} title={pick(seo, 'meta_title', lang)} description={pick(seo, 'meta_description', lang)} breadcrumbs={[{ name: t('nav.packages'), path: '/packages/' }]} jsonLd={offersLd}>
+  <Packages lang={lang} section={section} headingAs="h1" />
+  <Faq lang={lang} title={lang === 'ar' ? 'أسئلة عن الباقات' : 'Questions about packages'} faqs={faqs} />
+  <CtaBand lang={lang} />
+</Base>

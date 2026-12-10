@@ -1,0 +1,25 @@
+---
+import SectionHead from '../SectionHead.astro';
+import Icon from '../Icon.astro';
+import type { Lang } from '../../i18n/ui';
+import { type Section, getWhyUs, pick } from '../../lib/content';
+interface Props { lang: Lang; section: Section }
+const { lang, section } = Astro.props;
+const items = await getWhyUs();
+---
+<section id="why-us" class="section bg-[var(--bg-alt)]">
+  <div class="container-x grid gap-12 lg:grid-cols-[1fr_1.6fr]">
+    <div class="lg:sticky lg:top-28 lg:self-start">
+      <SectionHead eyebrow={lang === 'ar' ? 'القيمة اللي نضيفها' : 'The value we add'} title={pick(section, 'title', lang)} subtitle={pick(section, 'subtitle', lang)} />
+    </div>
+    <ul class="grid gap-5 sm:grid-cols-2">
+      {items.map((it, i) => (
+        <li class="card reveal p-7" style={`transition-delay:${(i % 2) * 80}ms`}>
+          <Icon name={it.icon} size={26} class="text-accent" />
+          <h3 class="mt-5 text-lg font-bold">{pick(it, 'title', lang)}</h3>
+          <p class="mt-2 text-[var(--fg-muted)]">{pick(it, 'body', lang)}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,23 @@
+---
+import { type Lang, useT, media } from '../../i18n/ui';
+import { getClientLogos } from '../../lib/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const clients = (await getClientLogos()).filter((c) => c.logo);
+---
+{clients.length > 0 && (
+  <section class="py-12" aria-label={t('hero.trusted')}>
+    <div class="container-x">
+      <p class="text-center text-sm font-medium text-[var(--fg-muted)]">{t('hero.trusted')}</p>
+      <ul class="mt-7 grid grid-cols-2 items-center gap-x-6 gap-y-8 sm:grid-cols-3 lg:grid-cols-6">
+        {clients.map((c) => (
+          <li class="flex justify-center">
+            <img src={media(c.logo)} alt={c.name} width="150" height="48" loading="lazy"
+              class="h-10 w-auto opacity-60 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0 dark:invert dark:hover:invert-0" />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}

@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/home/Hero.astro';
+import Marquee from '../components/home/Marquee.astro';
+import ClientStrip from '../components/home/ClientStrip.astro';
+import Problems from '../components/home/Problems.astro';
+import Services from '../components/home/Services.astro';
+import WhyUs from '../components/home/WhyUs.astro';
+import Process from '../components/home/Process.astro';
+import Work from '../components/home/Work.astro';
+import Offer from '../components/home/Offer.astro';
+import Vision from '../components/home/Vision.astro';
+import Industries from '../components/home/Industries.astro';
+import Testimonials from '../components/home/Testimonials.astro';
+import Packages from '../components/home/Packages.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import type { Lang } from '../i18n/ui';
+import { getSections, getStats, getFaqs, getPageSeo, pick, plain } from '../lib/content';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const sections = await getSections();
+const seo = await getPageSeo('home');
+const faqs = await getFaqs('home');
+const stats = sections.some((s) => s.key === 'stats') ? await getStats() : [];
+const hero = sections.find((s) => s.key === 'hero');
+
+const map: Record<string, any> = {
+  problems: Problems, services: Services, why_us: WhyUs, process: Process, work: Work, offer: Offer,
+  vision: Vision, industries: Industries, testimonials: Testimonials, packages: Packages,
+};
+// hero, stats (shown inside the hero) and cta (always last) are placed explicitly
+const body = sections.filter((s) => !['hero', 'stats', 'cta'].includes(s.key));
+
+const faqLd = faqs.length ? [{
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: pick(f, 'question', lang),
+    acceptedAnswer: { '@type': 'Answer', text: pick(f, 'answer', lang) },
+  })),
+}] : [];
+---
+<Base lang={lang} title={pick(seo, 'meta_title', lang)} description={pick(seo, 'meta_description', lang)} ogImage={seo?.og_image || undefined} jsonLd={faqLd} darkTop>
+  {hero && <Hero lang={lang} section={hero} stats={stats} />}
+  <Marquee lang={lang} />
+  <ClientStrip lang={lang} />
+  {body.map((s) => {
+    if (s.key === 'faq') return <Faq lang={lang} title={plain(pick(s, 'title', lang))} titleHtml={pick(s, 'title', lang)} faqs={faqs} />;
+    const C = map[s.key];
+    return C ? <C lang={lang} section={s} /> : null;
+  })}
+  <CtaBand lang={lang} />
+</Base>

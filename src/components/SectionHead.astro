@@ -1,0 +1,10 @@
+---
+import { hl } from '../lib/content';
+interface Props { eyebrow?: string; title: string; subtitle?: string; center?: boolean; as?: 'h1' | 'h2'; class?: string }
+const { eyebrow, title, subtitle, center = false, as: Tag = 'h2', class: cls = '' } = Astro.props;
+---
+<div class:list={['max-w-3xl', center && 'mx-auto text-center', cls]}>
+  {eyebrow && <p class="eyebrow reveal mb-5">{eyebrow}</p>}
+  <Tag class:list={['reveal', Tag === 'h1' ? 'h1' : 'h2']} set:html={hl(title)} />
+  {subtitle && <p class="lead reveal mt-5" style="transition-delay:120ms">{subtitle}</p>}
+</div>

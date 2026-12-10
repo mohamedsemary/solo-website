@@ -1,0 +1,30 @@
+---
+import SectionHead from './SectionHead.astro';
+import Icon from './Icon.astro';
+import type { Lang } from '../i18n/ui';
+import { type Faq, pick } from '../lib/content';
+interface Props { lang: Lang; title: string; titleHtml?: string; faqs: Faq[] }
+const { lang, title, titleHtml, faqs } = Astro.props;
+---
+{faqs.length > 0 && (
+  <section id="faq" class="section bg-[var(--bg-alt)]">
+    <div class="container-x grid gap-12 lg:grid-cols-[1fr_1.6fr]">
+      <div class="lg:sticky lg:top-28 lg:self-start">
+        <SectionHead eyebrow={lang === 'ar' ? 'الأسئلة الشائعة' : 'FAQ'} title={titleHtml ?? title} />
+      </div>
+      <div class="space-y-3">
+        {faqs.map((f, i) => (
+          <details class="card group reveal p-0 open:border-[var(--fg)]" open={i === 0}>
+            <summary class="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 font-display text-[1.05rem] font-semibold [&::-webkit-details-marker]:hidden">
+              {pick(f, 'question', lang)}
+              <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[var(--border)] transition-all group-open:rotate-45 group-open:bg-accent group-open:text-accent-fg">
+                <Icon name="plus" size={18} />
+              </span>
+            </summary>
+            <p class="px-6 pb-6 text-[var(--fg-muted)]">{pick(f, 'answer', lang)}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

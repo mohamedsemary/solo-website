@@ -1,0 +1,20 @@
+---
+import Icon from '../Icon.astro';
+import type { Lang } from '../../i18n/ui';
+import { type Section, getIndustries, pick } from '../../lib/content';
+interface Props { lang: Lang; section: Section }
+const { lang, section } = Astro.props;
+const items = await getIndustries();
+---
+<section id="industries" class="pb-[clamp(4rem,9vw,7rem)]">
+  <div class="container-x text-center">
+    <h2 class="h3 reveal">{pick(section, 'title', lang)}</h2>
+    <ul class="mt-8 flex flex-wrap justify-center gap-3">
+      {items.map((it) => (
+        <li class="reveal inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--border)] px-5 py-2 font-medium">
+          <Icon name={it.icon} size={18} class="text-accent" />{pick(it, 'name', lang)}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

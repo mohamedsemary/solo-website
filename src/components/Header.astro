@@ -1,0 +1,124 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { type Lang, useT, href, neutralPath, otherLang } from '../i18n/ui';
+
+interface Props { lang: Lang; darkTop?: boolean }
+const { lang, darkTop = false } = Astro.props;
+const t = useT(lang);
+const path = neutralPath(Astro.url.pathname);
+const other = otherLang(lang);
+
+const links = [
+  { label: t('nav.services'), path: '/services/' },
+  { label: t('nav.work'), path: '/work/' },
+  { label: t('nav.packages'), path: '/packages/' },
+  { label: t('nav.about'), path: '/about/' },
+  { label: t('nav.contact'), path: '/contact/' },
+];
+const isActive = (p: string) => path.startsWith(p);
+---
+<header id="site-header" class:list={["sticky top-0 z-50 transition-[background-color,box-shadow,backdrop-filter,color] duration-300", darkTop && "scope-dark"]} data-scrolled="false" data-dark-top={darkTop ? "true" : undefined}>
+  <div class="container-x flex h-[72px] items-center justify-between gap-4 transition-[height] duration-300 [[data-scrolled=true]_&]:h-16">
+    <a href={href(lang, '/')} class="shrink-0" aria-label={lang === 'ar' ? 'سولو – الرئيسية' : 'SOLO – Home'}>
+      <Logo variant="compact" height={40} eager />
+    </a>
+
+    <nav aria-label={lang === 'ar' ? 'القائمة الرئيسية' : 'Main navigation'} class="hidden lg:block">
+      <ul class="flex items-center gap-1">
+        {links.map((l) => (
+          <li>
+            <a
+              href={href(lang, l.path)}
+              aria-current={isActive(l.path) ? 'page' : undefined}
+              class:list={['rounded-full px-4 py-2 text-[0.95rem] font-medium transition-colors hover:bg-[var(--bg-alt)]', isActive(l.path) ? 'bg-[var(--bg-alt)] font-semibold' : 'text-[var(--fg-muted)] hover:text-[var(--fg)]']}
+            >{l.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-1.5">
+      <a href={href(other, path)} hreflang={other} lang={other}
+         class="grid h-11 min-w-11 place-items-center rounded-full px-3 text-sm font-semibold hover:bg-[var(--bg-alt)]"
+         aria-label={t('nav.switch')}>{t('nav.switchShort')}</a>
+      <button type="button" data-theme-toggle class="grid h-11 w-11 place-items-center rounded-full hover:bg-[var(--bg-alt)]" aria-label={t('nav.theme')}>
+        <Icon name="moon" size={20} class="dark:hidden" />
+        <Icon name="sun" size={20} class="hidden dark:block" />
+      </button>
+      <a href={href(lang, '/contact/')} class="btn btn-primary hidden md:inline-flex !min-h-11 !py-2 text-sm">{t('nav.cta')}</a>
+      <button type="button" data-menu-open class="grid h-11 w-11 place-items-center rounded-full hover:bg-[var(--bg-alt)] lg:hidden"
+              aria-label={t('nav.menu')} aria-expanded="false" aria-controls="mobile-menu">
+        <Icon name="menu" size={22} />
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" role="dialog" aria-modal="true" aria-label={t('nav.menu')} hidden
+       class="fixed inset-0 z-[60] flex flex-col bg-[var(--bg)] lg:hidden">
+    <div class="container-x flex h-[72px] items-center justify-between">
+      <Logo variant="compact" height={40} eager />
+      <button type="button" data-menu-close class="grid h-11 w-11 place-items-center rounded-full hover:bg-[var(--bg-alt)]" aria-label={t('nav.close')}>
+        <Icon name="x" size={22} />
+      </button>
+    </div>
+    <nav class="container-x flex flex-1 flex-col justify-center gap-2 grid-bg">
+      <a href={href(lang, '/')} class="py-3 text-3xl font-bold">{t('nav.home')}</a>
+      {links.map((l) => <a href={href(lang, l.path)} class="py-3 text-3xl font-bold">{l.label}</a>)}
+      <a href={href(lang, '/contact/')} class="btn btn-primary mt-6 self-start">{t('nav.cta')}</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.getElementById('site-header')!;
+  const darkTop = header.dataset.darkTop === 'true';
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  const onScroll = () => {
+    const s = window.scrollY > 8;
+    if (darkTop) header.classList.toggle('scope-dark', !hero || window.scrollY < hero.offsetHeight - 80);
+    header.dataset.scrolled = String(s);
+    header.classList.toggle('backdrop-blur-md', s);
+    header.classList.toggle('shadow-[0_1px_0_var(--border)]', s);
+    header.style.backgroundColor = s ? 'color-mix(in srgb, var(--bg) 85%, transparent)' : '';
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Theme toggle
+  document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
+    const dark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch {}
+  });
+
+  // Mobile menu with focus trap
+  const menu = document.getElementById('mobile-menu')!;
+  const openBtn = document.querySelector<HTMLButtonElement>('[data-menu-open]')!;
+  const closeBtn = document.querySelector<HTMLButtonElement>('[data-menu-close]')!;
+  const focusables = () => Array.from(menu.querySelectorAll<HTMLElement>('a, button'));
+  const open = () => {
+    menu.hidden = false;
+    openBtn.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+    document.documentElement.dataset.menuOpen = 'true';
+    closeBtn.focus();
+  };
+  const close = () => {
+    menu.hidden = true;
+    openBtn.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+    delete document.documentElement.dataset.menuOpen;
+    openBtn.focus();
+  };
+  openBtn.addEventListener('click', open);
+  closeBtn.addEventListener('click', close);
+  menu.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') close();
+    if (e.key === 'Tab') {
+      const f = focusables();
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+</script>

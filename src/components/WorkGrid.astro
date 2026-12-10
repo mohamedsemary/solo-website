@@ -1,0 +1,35 @@
+---
+import ProjectCard from './ProjectCard.astro';
+import { type Lang, useT } from '../i18n/ui';
+import type { Project } from '../lib/content';
+interface Props { lang: Lang; projects: Project[]; filter?: boolean }
+const { lang, projects, filter = true } = Astro.props;
+const t = useT(lang);
+const cats = ['marketing', 'web', 'apps', 'branding'].filter((c) => projects.some((p) => p.category === c));
+---
+<div data-work-grid>
+  {filter && cats.length > 1 && (
+    <div role="group" aria-label={lang === 'ar' ? 'فلترة الأعمال' : 'Filter work'} class="mb-8 flex flex-wrap gap-2">
+      {['all', ...cats].map((c, i) => (
+        <button type="button" data-filter={c} aria-pressed={i === 0 ? 'true' : 'false'}
+          class="min-h-11 rounded-full border border-[var(--border)] px-5 text-sm font-semibold transition-colors hover:border-[var(--fg)] aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-accent-fg">
+          {c === 'all' ? t('common.all') : t(`cat.${c}` as any)}
+        </button>
+      ))}
+    </div>
+  )}
+  <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" aria-live="polite">
+    {projects.map((p) => <ProjectCard project={p} lang={lang} />)}
+  </div>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-work-grid]').forEach((root) => {
+    const buttons = root.querySelectorAll<HTMLButtonElement>('[data-filter]');
+    const cards = root.querySelectorAll<HTMLElement>('[data-category]');
+    buttons.forEach((b) => b.addEventListener('click', () => {
+      const f = b.dataset.filter;
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      cards.forEach((c) => { c.hidden = f !== 'all' && c.dataset.category !== f; });
+    }));
+  });
+</script>

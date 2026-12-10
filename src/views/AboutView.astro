@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import Vision from '../components/home/Vision.astro';
+import Stats from '../components/home/Stats.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { type Lang, useT, asset } from '../i18n/ui';
+import { getSection, getTeam, getPageSeo, pick } from '../lib/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const seo = await getPageSeo('about');
+const vision = await getSection('vision');
+const stats = await getSection('stats');
+const team = await getTeam();
+const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('');
+---
+<Base lang={lang} title={pick(seo, 'meta_title', lang)} description={pick(seo, 'meta_description', lang)} breadcrumbs={[{ name: t('nav.about'), path: '/about/' }]}>
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0 grid-bg opacity-50 [mask-image:linear-gradient(to_bottom,black,transparent)]" aria-hidden="true"></div>
+    <div class="container-x relative grid items-center gap-12 py-16 md:py-24 lg:grid-cols-[1.4fr_1fr]">
+      <div>
+        <p class="eyebrow">{t('about.eyebrow')}</p>
+        <h1 class="h1 mt-4">{t('about.title')}</h1>
+        <p class="lead mt-6 max-w-2xl">{t('about.lead')}</p>
+      </div>
+      <div class="hidden justify-center lg:flex"><Logo variant="vertical" height={300} class="float" /></div>
+    </div>
+  </section>
+  {stats && <Stats lang={lang} section={stats} />}
+  <section class="section">
+    <div class="container-x grid items-center gap-12 lg:grid-cols-[1fr_1.2fr]">
+      <div>
+        <p class="eyebrow reveal">{lang === 'ar' ? 'هويتنا' : 'Our identity'}</p>
+        <h2 class="h2 reveal mt-5">{lang === 'ar' ? 'سهم يطلع لفوق… وشبكة تربط كل شي' : 'An arrow going up, and a network connecting everything'}</h2>
+        <p class="lead reveal mt-5">{lang === 'ar' ? 'شعارنا حرف S مبني من رمزين للكود، يطلع منه سهم نمو، وحوله نقاط اتصال تقنية. يعني بالضبط اللي نسويه: نربط التسويق بالتقنية عشان مشروعك يكبر.' : 'Our logo is an S built from two code brackets, with a growth arrow rising out of it and tech connection nodes around it. That is exactly what we do: connect marketing and technology so your business grows.'}</p>
+      </div>
+      <img src={asset('brand/brand-board.webp')} alt={lang === 'ar' ? 'لوحة الهوية البصرية لسولو' : 'SOLO brand identity board'} width="1200" height="1200" loading="lazy" class="reveal w-full rounded-[var(--radius-card)] border border-[var(--border)]" />
+    </div>
+  </section>
+  {vision && <Vision lang={lang} section={vision} />}
+  {team.length > 0 && (
+    <section class="section bg-[var(--bg-alt)]">
+      <div class="container-x">
+        <h2 class="h2 reveal">{t('about.team')}</h2>
+        <ul class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {team.map((m) => (
+            <li class="card reveal p-6 text-center">
+              {m.photo
+                ? <img src={m.photo} alt={pick(m, 'name', lang)} class="mx-auto h-24 w-24 rounded-full object-cover" loading="lazy" />
+                : <span class="mx-auto grid h-24 w-24 place-items-center rounded-full bg-ink text-2xl font-bold text-white dark:bg-white dark:text-ink" aria-hidden="true">{initials(pick(m, 'name', lang))}</span>}
+              <h3 class="mt-4 font-bold">{pick(m, 'name', lang)}</h3>
+              <p class="text-sm text-[var(--fg-muted)]">{pick(m, 'role', lang)}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+  <CtaBand lang={lang} />
+</Base>

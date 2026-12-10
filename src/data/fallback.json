@@ -1,0 +1,1175 @@
+{
+  "_note": "PLACEHOLDER CONTENT. Every company detail, project, number and testimonial here is fictional. Replace it from the dashboard before launch.",
+  "site_settings": {
+    "company_name_ar": "سولو",
+    "company_name_en": "SOLO",
+    "tagline_ar": "وكالة تسويق رقمي وتطوير برمجيات",
+    "tagline_en": "Digital Marketing & Software Agency",
+    "address_ar": "مبنى رقم 7421، طريق الأمير محمد بن سلمان، حي الياسمين، الرياض 13325، المملكة العربية السعودية",
+    "address_en": "Building 7421, Prince Mohammed Bin Salman Rd, Al Yasmin District, Riyadh 13325, Saudi Arabia",
+    "lat": 24.8236,
+    "lng": 46.6403,
+    "phone": "+966500000000",
+    "whatsapp": "966500000000",
+    "email": "hello@solo-agency.example",
+    "hours_ar": "الأحد – الخميس، 9 ص – 6 م",
+    "hours_en": "Sun – Thu, 9 AM – 6 PM",
+    "cr_number": "1010784521",
+    "vat_number": "311045872600003",
+    "social_x": "#",
+    "social_instagram": "#",
+    "social_linkedin": "#",
+    "social_snapchat": "#",
+    "social_tiktok": "#",
+    "og_image": null
+  },
+  "sections": [
+    {
+      "key": "hero",
+      "sort_order": 1,
+      "visible": true,
+      "title_ar": "خلّ منافسينك *يلحقونك*",
+      "title_en": "Let your competitors *catch up*",
+      "subtitle_ar": "نجيب لك عملاء من الإعلانات والسوشال وقوقل، ونبني لك الموقع والتطبيق اللي يحوّلهم لمبيعات. كل هذا مع فريق واحد يتابعك خطوة بخطوة.",
+      "subtitle_en": "We bring you customers from ads, social and Google, and build the website and app that turn them into sales. All with one team by your side.",
+      "body_ar": "استشارة مجانية · بدون أي التزام · رد خلال يوم عمل",
+      "body_en": "Free consultation · No commitment · Reply within one business day",
+      "cta_label_ar": "احجز استشارتك المجانية",
+      "cta_label_en": "Book your free consultation",
+      "cta_url": "/contact/"
+    },
+    {
+      "key": "problems",
+      "sort_order": 2,
+      "visible": true,
+      "title_ar": "تعرف هالمشاكل؟ *احنا نحلها*",
+      "title_en": "Sound familiar? *We fix that.*",
+      "subtitle_ar": "أغلب الشركات اللي تجينا تعاني من نفس الشي… والخبر الحلو إن لها حل.",
+      "subtitle_en": "Most businesses come to us with the same headaches. The good news: they all have a fix.",
+      "body_ar": null,
+      "body_en": null,
+      "cta_label_ar": null,
+      "cta_label_en": null,
+      "cta_url": null
+    },
+    {
+      "key": "services",
+      "sort_order": 3,
+      "visible": true,
+      "title_ar": "ما نبيعك خدمات… *نبيعك نتائج*",
+      "title_en": "We don't sell services. *We sell results.*",
+      "subtitle_ar": "كل اللي يحتاجه مشروعك عشان ينشاف ويبيع، تحت سقف واحد وبفريق واحد يتابعك.",
+      "subtitle_en": "Everything your business needs to be seen and to sell, under one roof with one team on your side.",
+      "body_ar": null,
+      "body_en": null,
+      "cta_label_ar": null,
+      "cta_label_en": null,
+      "cta_url": null
+    },
+    {
+      "key": "stats",
+      "sort_order": 4,
+      "visible": true,
+      "title_ar": "أرقامنا تتكلم عنا",
+      "title_en": "Our numbers speak for us",
+      "subtitle_ar": null,
+      "subtitle_en": null,
+      "body_ar": null,
+      "body_en": null,
+      "cta_label_ar": null,
+      "cta_label_en": null,
+      "cta_url": null
+    },
+    {
+      "key": "why_us",
+      "sort_order": 5,
+      "visible": true,
+      "title_ar": "ليش عملاءنا *ما يتركونا*؟",
+      "title_en": "Why our clients *stay*",
+      "subtitle_ar": "لأننا نشتغل على مشروعك كأنه مشروعنا: فريق واحد، أرقام واضحة، وتواصل ما ينقطع.",
+      "subtitle_en": "Because we treat your business like our own: one team, clear numbers, and communication that never drops.",
+      "body_ar": null,
+      "body_en": null,
+      "cta_label_ar": null,
+      "cta_label_en": null,
+      "cta_url": null
+    },
+    {
+      "key": "work",
+      "sort_order": 6,
+      "visible": true,
+      "title_ar": "نتائج *نفتخر فيها*",
+      "title_en": "Results we’re *proud of*",
+      "subtitle_ar": "شوف وش صار لما عملاءنا اشتغلوا معنا.",
+      "subtitle_en": "See what happened when our clients worked with us.",
+      "body_ar": null,
+      "body_en": null,
+      "cta_label_ar": "شوف كل الأعمال",
+      "cta_label_en": "See all work",
+      "cta_url": "/work/"
+    },
+    {
+      "key": "offer",
+      "sort_order": 7,
+      "visible": true,
+      "title_ar": "تحليل *مجاني* لحضورك الرقمي",
+      "title_en": "A *free* audit of your digital presence",
+      "subtitle_ar": "نراجع موقعك وحساباتك وإعلاناتك، ونسلّمك تقرير واضح بالفرص اللي ضايعة عليك… وكيف تستغلها.",
+      "subtitle_en": "We review your website, social accounts and ads, then hand you a clear report on the opportunities you're missing, and how to grab them.",
+      "body_ar": "<ul><li>مراجعة سرعة الموقع والسيو</li><li>تحليل أداء حملاتك الإعلانية</li><li>مقارنة مع أقوى ٣ منافسين</li><li>خطة عملية بأولويات واضحة</li></ul>",
+      "body_en": "<ul><li>Website speed and SEO review</li><li>Ad campaign performance analysis</li><li>Comparison with your top 3 competitors</li><li>A practical plan with clear priorities</li></ul>",
+      "cta_label_ar": "أبي التحليل المجاني",
+      "cta_label_en": "Get my free audit",
+      "cta_url": "/contact/"
+    },
+    {
+      "key": "process",
+      "sort_order": 8,
+      "visible": true,
+      "title_ar": "من أول مكالمة *لين أول نتيجة*",
+      "title_en": "From first call *to first result*",
+      "subtitle_ar": "خطوات واضحة، وأنت تعرف وين وصلنا في كل لحظة.",
+      "subtitle_en": "Clear steps, and you always know where we are.",
+      "body_ar": null,
+      "body_en": null,
+      "cta_label_ar": null,
+      "cta_label_en": null,
+      "cta_url": null
+    },
+    {
+      "key": "testimonials",
+      "sort_order": 9,
+      "visible": true,
+      "title_ar": "لا تاخذ كلامنا… *اسمع منهم*",
+      "title_en": "Don't take our word for it. *Hear it from them.*",
+      "subtitle_ar": null,
+      "subtitle_en": null,
+      "body_ar": null,
+      "body_en": null,
+      "cta_label_ar": null,
+      "cta_label_en": null,
+      "cta_url": null
+    },
+    {
+      "key": "vision",
+      "sort_order": 10,
+      "visible": true,
+      "title_ar": "رؤيتنا ورسالتنا",
+      "title_en": "Vision & mission",
+      "subtitle_ar": "نؤمن إن كل مشروع سعودي يستاهل حضور رقمي بمستوى عالمي.",
+      "subtitle_en": "We believe every Saudi business deserves a world-class digital presence.",
+      "body_ar": "<p><strong>رؤيتنا:</strong> نكون الشريك الرقمي الأول للشركات الطموحة في المملكة، ونساهم في التحول الرقمي اللي تعيشه المملكة اليوم.</p><p><strong>رسالتنا:</strong> نساعد عملاءنا يكبرون بحلول تسويقية وتقنية مبنية على البيانات، بشفافية كاملة وجودة ما نتنازل عنها.</p>",
+      "body_en": "<p><strong>Our vision:</strong> to be the leading digital partner for ambitious businesses in Saudi Arabia, contributing to the Kingdom's digital transformation.</p><p><strong>Our mission:</strong> to help our clients grow with data-driven marketing and technology, with full transparency and uncompromising quality.</p>",
+      "cta_label_ar": null,
+      "cta_label_en": null,
+      "cta_url": null
+    },
+    {
+      "key": "industries",
+      "sort_order": 11,
+      "visible": true,
+      "title_ar": "نشتغل مع قطاعات كثيرة",
+      "title_en": "Industries we serve",
+      "subtitle_ar": null,
+      "subtitle_en": null,
+      "body_ar": null,
+      "body_en": null,
+      "cta_label_ar": null,
+      "cta_label_en": null,
+      "cta_url": null
+    },
+    {
+      "key": "packages",
+      "sort_order": 12,
+      "visible": true,
+      "title_ar": "باقات واضحة… *وأسعار تناسبك*",
+      "title_en": "Clear packages, *fair prices*",
+      "subtitle_ar": "اختر الباقة اللي تناسب مرحلتك، وكل باقة معها هدايا. ادفع سنوي ووفّر أكثر.",
+      "subtitle_en": "Pick the package that fits your stage. Every package comes with gifts, and paying yearly saves you more.",
+      "body_ar": "عرض الإطلاق: خصم يصل إلى 25% + هدايا مع كل باقة لفترة محدودة",
+      "body_en": "Launch offer: up to 25% off + gifts with every package, for a limited time",
+      "cta_label_ar": null,
+      "cta_label_en": null,
+      "cta_url": null
+    },
+    {
+      "key": "faq",
+      "sort_order": 13,
+      "visible": true,
+      "title_ar": "عندك سؤال؟ *أكيد عندنا جواب*",
+      "title_en": "Got a question? *We’ve got answers.*",
+      "subtitle_ar": null,
+      "subtitle_en": null,
+      "body_ar": null,
+      "body_en": null,
+      "cta_label_ar": null,
+      "cta_label_en": null,
+      "cta_url": null
+    },
+    {
+      "key": "cta",
+      "sort_order": 14,
+      "visible": true,
+      "title_ar": "كل يوم تأجيل = *عملاء يروحون لمنافسك*",
+      "title_en": "Every day you wait = *customers going to competitors*",
+      "subtitle_ar": "احجز استشارتك المجانية اليوم، ونطلع لك بخطة واضحة خلال ٤٨ ساعة. بدون أي التزام.",
+      "subtitle_en": "Book your free consultation today and get a clear plan within 48 hours. No commitment.",
+      "body_ar": null,
+      "body_en": null,
+      "cta_label_ar": "احجز استشارتك المجانية",
+      "cta_label_en": "Book your free consultation",
+      "cta_url": "/contact/"
+    }
+  ],
+  "services": [
+    {
+      "slug": "performance-marketing",
+      "icon": "megaphone",
+      "sort_order": 1,
+      "title_ar": "التسويق الرقمي وإدارة الحملات",
+      "title_en": "Performance marketing",
+      "short_ar": "حملات على قوقل وسناب وتيك توك وميتا تجيب لك عملاء يدفعون، مو بس مشاهدات.",
+      "short_en": "Campaigns on Google, Snapchat, TikTok and Meta that bring paying customers, not just views.",
+      "body_ar": "<p>نخطط حملاتك الإعلانية من الصفر: نحدد جمهورك، نكتب الإعلانات، نصمم المحتوى، ونتابع الأداء يوم بيوم. هدفنا مو بس المشاهدات، هدفنا مبيعات وعملاء.</p>",
+      "body_en": "<p>We plan your ad campaigns from scratch: audience, copy, creative and daily optimization. Our goal isn't just impressions, it's sales and customers.</p>",
+      "features_ar": [
+        "إعداد الحملات وتتبع التحويلات",
+        "اختبار A/B للإعلانات",
+        "تقارير شهرية واضحة",
+        "تحسين تكلفة الاكتساب"
+      ],
+      "features_en": [
+        "Campaign setup and conversion tracking",
+        "A/B testing of ads",
+        "Clear monthly reports",
+        "Lower acquisition cost"
+      ],
+      "meta_title_ar": "إدارة الحملات الإعلانية في الرياض | سولو",
+      "meta_title_en": "Performance Marketing in Riyadh | SOLO",
+      "meta_description_ar": "إدارة حملات إعلانية على قوقل وسناب شات وتيك توك وميتا في السعودية، مبنية على البيانات وتركز على المبيعات.",
+      "meta_description_en": "Data-driven ad campaigns on Google, Snapchat, TikTok and Meta in Saudi Arabia, focused on sales."
+    },
+    {
+      "slug": "social-media",
+      "icon": "share-2",
+      "sort_order": 2,
+      "title_ar": "إدارة السوشال ميديا وصناعة المحتوى",
+      "title_en": "Social media & content",
+      "short_ar": "محتوى يوقّف السكرول ويخلي متابعينك يصيرون عملاء.",
+      "short_en": "Scroll-stopping content that turns followers into customers.",
+      "body_ar": "<p>نبني لك خطة محتوى شهرية، نصمم ونصوّر ونكتب، وندير التفاعل مع متابعينك بنبرة تشبه علامتك.</p>",
+      "body_en": "<p>We build a monthly content plan, design, shoot and write, and manage engagement in your brand's voice.</p>",
+      "features_ar": [
+        "خطة محتوى شهرية",
+        "تصميم وتصوير وموشن",
+        "إدارة التعليقات والرسائل",
+        "تقارير نمو الحسابات"
+      ],
+      "features_en": [
+        "Monthly content plan",
+        "Design, photo and motion",
+        "Comment and DM management",
+        "Account growth reports"
+      ],
+      "meta_title_ar": "إدارة حسابات السوشال ميديا في الرياض | سولو",
+      "meta_title_en": "Social Media Management in Riyadh | SOLO",
+      "meta_description_ar": "إدارة حسابات التواصل الاجتماعي وصناعة محتوى سعودي يتفاعل معه جمهورك.",
+      "meta_description_en": "Social media management and Saudi-focused content your audience engages with."
+    },
+    {
+      "slug": "seo",
+      "icon": "search",
+      "sort_order": 3,
+      "title_ar": "تحسين محركات البحث SEO",
+      "title_en": "Search engine optimization",
+      "short_ar": "نطلّعك في الصفحة الأولى… ونخليك هناك.",
+      "short_en": "We get you to page one, and keep you there.",
+      "body_ar": "<p>تحليل تقني للموقع، أبحاث كلمات مفتاحية بالعربي والإنجليزي، محتوى مدروس، وتحسين السيو المحلي عشان تطلع في خرائط قوقل.</p>",
+      "body_en": "<p>Technical audits, Arabic and English keyword research, strategic content, and local SEO so you show up on Google Maps.</p>",
+      "features_ar": [
+        "تدقيق تقني شامل",
+        "أبحاث كلمات مفتاحية",
+        "سيو محلي وخرائط قوقل",
+        "بناء روابط آمن"
+      ],
+      "features_en": [
+        "Full technical audit",
+        "Keyword research",
+        "Local SEO and Google Maps",
+        "Safe link building"
+      ],
+      "meta_title_ar": "خدمات SEO في السعودية | سولو",
+      "meta_title_en": "SEO Services in Saudi Arabia | SOLO",
+      "meta_description_ar": "خدمات تحسين محركات البحث في السعودية: سيو تقني ومحلي ومحتوى يرفع ترتيبك في قوقل.",
+      "meta_description_en": "SEO services in Saudi Arabia: technical, local and content SEO that lifts your Google rankings."
+    },
+    {
+      "slug": "web-development",
+      "icon": "code",
+      "sort_order": 4,
+      "title_ar": "تصميم وتطوير المواقع والمتاجر",
+      "title_en": "Websites & e-commerce",
+      "short_ar": "مواقع ومتاجر سلة وزد تفتح بثانية وتبيع حتى وأنت نايم.",
+      "short_en": "Sites and Salla/Zid stores that load in a second and sell while you sleep.",
+      "body_ar": "<p>نصمم ونطور مواقع شركات ومتاجر إلكترونية بأداء عالي، متوافقة مع الجوال ومهيأة لمحركات البحث من أول يوم.</p>",
+      "body_en": "<p>We design and build high-performance company websites and online stores, mobile-first and SEO-ready from day one.</p>",
+      "features_ar": [
+        "مواقع شركات ولاندنج بيج",
+        "متاجر سلة وزد",
+        "ربط بوابات الدفع",
+        "سرعة وأمان عالي"
+      ],
+      "features_en": [
+        "Company sites and landing pages",
+        "Salla and Zid stores",
+        "Payment gateway integration",
+        "Speed and security"
+      ],
+      "meta_title_ar": "تصميم مواقع ومتاجر إلكترونية في الرياض | سولو",
+      "meta_title_en": "Web Design & E-commerce in Riyadh | SOLO",
+      "meta_description_ar": "شركة تصميم مواقع في الرياض: مواقع شركات ومتاجر سلة وزد سريعة ومهيأة للسيو.",
+      "meta_description_en": "Web design company in Riyadh: fast, SEO-ready company sites and Salla/Zid stores."
+    },
+    {
+      "slug": "mobile-apps",
+      "icon": "smartphone",
+      "sort_order": 5,
+      "title_ar": "تطوير تطبيقات الجوال",
+      "title_en": "Mobile apps",
+      "short_ar": "تطبيق باسمك في جوال عميلك، بتجربة يحبها ويرجع لها.",
+      "short_en": "Your brand on your customer’s phone, with an experience they keep coming back to.",
+      "body_ar": "<p>من الفكرة والتصميم لين النشر على المتاجر والدعم بعد الإطلاق، نبني تطبيقات مستقرة وقابلة للتوسع.</p>",
+      "body_en": "<p>From idea and design to store launch and post-launch support, we build stable, scalable apps.</p>",
+      "features_ar": [
+        "تصميم UI/UX",
+        "تطبيقات iOS وأندرويد",
+        "لوحات تحكم وAPIs",
+        "نشر ودعم مستمر"
+      ],
+      "features_en": [
+        "UI/UX design",
+        "iOS and Android apps",
+        "Admin panels and APIs",
+        "Launch and ongoing support"
+      ],
+      "meta_title_ar": "تطوير تطبيقات الجوال في السعودية | سولو",
+      "meta_title_en": "Mobile App Development in Saudi Arabia | SOLO",
+      "meta_description_ar": "تطوير تطبيقات جوال iOS وأندرويد في السعودية بتجربة مستخدم عالية الجودة.",
+      "meta_description_en": "iOS and Android app development in Saudi Arabia with a high-quality user experience."
+    },
+    {
+      "slug": "branding-ux",
+      "icon": "palette",
+      "sort_order": 6,
+      "title_ar": "الهوية البصرية وتجربة المستخدم",
+      "title_en": "Branding & UI/UX",
+      "short_ar": "هوية تخليك تنعرف من أول نظرة، وتجربة استخدام تريح العميل.",
+      "short_en": "A brand people recognize at a glance, and an experience that feels effortless.",
+      "body_ar": "<p>نبني هويتك البصرية كاملة: الشعار والألوان والخطوط ودليل الاستخدام، ونصمم واجهات مدروسة مبنية على فهم المستخدم.</p>",
+      "body_en": "<p>We build your full visual identity: logo, colors, type and guidelines, plus interfaces grounded in user research.</p>",
+      "features_ar": [
+        "تصميم الشعار والهوية",
+        "دليل الهوية",
+        "تصميم واجهات وتجربة مستخدم",
+        "نماذج تفاعلية"
+      ],
+      "features_en": [
+        "Logo and identity design",
+        "Brand guidelines",
+        "UI and UX design",
+        "Interactive prototypes"
+      ],
+      "meta_title_ar": "تصميم الهوية البصرية وتجربة المستخدم | سولو",
+      "meta_title_en": "Branding & UI/UX Design | SOLO",
+      "meta_description_ar": "تصميم هوية بصرية وواجهات استخدام في الرياض تعكس قيمة علامتك التجارية.",
+      "meta_description_en": "Brand identity and UI/UX design in Riyadh that reflects your brand's value."
+    },
+    {
+      "slug": "custom-software",
+      "icon": "cpu",
+      "sort_order": 7,
+      "title_ar": "حلول برمجية مخصصة وأتمتة",
+      "title_en": "Custom software & automation",
+      "short_ar": "أنظمة وأتمتة بالذكاء الاصطناعي توفّر وقت فريقك وفلوسك.",
+      "short_en": "Systems and AI automation that save your team time and money.",
+      "body_ar": "<p>نحلل طريقة شغلك ونبني لك أنظمة تختصر الوقت والجهد: لوحات تحكم، ربط بين الأنظمة، وأتمتة ذكية.</p>",
+      "body_en": "<p>We analyze how you work and build systems that save time and effort: dashboards, integrations and smart automation.</p>",
+      "features_ar": [
+        "أنظمة إدارة مخصصة",
+        "لوحات بيانات وتقارير",
+        "ربط الأنظمة وAPIs",
+        "أتمتة بالذكاء الاصطناعي"
+      ],
+      "features_en": [
+        "Custom management systems",
+        "Data dashboards and reporting",
+        "System integrations and APIs",
+        "AI-powered automation"
+      ],
+      "meta_title_ar": "حلول برمجية مخصصة وأتمتة في السعودية | سولو",
+      "meta_title_en": "Custom Software & Automation | SOLO",
+      "meta_description_ar": "تطوير أنظمة مخصصة ولوحات تحكم وأتمتة بالذكاء الاصطناعي للشركات في السعودية.",
+      "meta_description_en": "Custom systems, dashboards and AI automation for businesses in Saudi Arabia."
+    }
+  ],
+  "projects": [
+    {
+      "slug": "qahwat-alnakhla",
+      "category": "marketing",
+      "sort_order": 1,
+      "featured": true,
+      "year": 2026,
+      "service_slugs": [
+        "performance-marketing",
+        "social-media"
+      ],
+      "client_name_ar": "قهوة النخلة",
+      "client_name_en": "Al Nakhla Coffee",
+      "summary_ar": "حملات سوشال وإعلانات مدفوعة لسلسلة مقاهي مختصة في الرياض.",
+      "summary_en": "Social and paid campaigns for a specialty coffee chain in Riyadh.",
+      "challenge_ar": "<p>فروع جديدة بدون حضور رقمي قوي، وطلبات التطبيق ضعيفة.</p>",
+      "challenge_en": "<p>New branches with a weak digital presence and low app orders.</p>",
+      "solution_ar": "<p>خطة محتوى شهرية وحملات سناب وتيك توك موجّهة حسب موقع كل فرع.</p>",
+      "solution_en": "<p>A monthly content plan and Snapchat/TikTok campaigns geo-targeted to each branch.</p>",
+      "results_ar": "<p>زادت طلبات التطبيق بشكل كبير خلال ٤ شهور، ونزلت تكلفة الطلب للنص.</p>",
+      "results_en": "<p>App orders grew sharply within 4 months and cost per order halved.</p>",
+      "key_result_ar": "+180% طلبات التطبيق",
+      "key_result_en": "+180% app orders",
+      "project_url": null,
+      "cover_image": "clients/qahwat-alnakhla-cover.svg",
+      "client_logo": "clients/qahwat-alnakhla-logo.svg"
+    },
+    {
+      "slug": "maskan-realestate",
+      "category": "web",
+      "sort_order": 2,
+      "featured": true,
+      "year": 2026,
+      "service_slugs": [
+        "web-development",
+        "seo"
+      ],
+      "client_name_ar": "منصة مسكن العقارية",
+      "client_name_en": "Maskan Real Estate",
+      "summary_ar": "منصة عقارية لعرض الوحدات مع بحث متقدم وربط مع فريق المبيعات.",
+      "summary_en": "A real-estate platform with advanced search connected to the sales team.",
+      "challenge_ar": "<p>موقع قديم بطيء وما يجيب عملاء من قوقل.</p>",
+      "challenge_en": "<p>A slow legacy site bringing no leads from Google.</p>",
+      "solution_ar": "<p>بنينا منصة جديدة سريعة مع صفحات لكل حي ومشروع، ونموذج حجز معاينة.</p>",
+      "solution_en": "<p>A fast new platform with pages per district and project, plus a viewing-request form.</p>",
+      "results_ar": "<p>الزيارات من البحث تضاعفت، والطلبات صارت توصل مباشرة لفريق المبيعات.</p>",
+      "results_en": "<p>Search traffic multiplied and leads now go straight to sales.</p>",
+      "key_result_ar": "+240% زيارات من قوقل",
+      "key_result_en": "+240% Google traffic",
+      "project_url": null,
+      "cover_image": "clients/maskan-realestate-cover.svg",
+      "client_logo": "clients/maskan-realestate-logo.svg"
+    },
+    {
+      "slug": "shifa-clinics",
+      "category": "apps",
+      "sort_order": 3,
+      "featured": true,
+      "year": 2025,
+      "service_slugs": [
+        "mobile-apps",
+        "custom-software"
+      ],
+      "client_name_ar": "عيادات شفاء",
+      "client_name_en": "Shifa Clinics",
+      "summary_ar": "تطبيق حجز مواعيد وملف طبي للمرضى مع لوحة تحكم للعيادات.",
+      "summary_en": "An appointment and patient-record app with a clinic admin panel.",
+      "challenge_ar": "<p>الحجز بالهاتف بس، وضغط كبير على الاستقبال.</p>",
+      "challenge_en": "<p>Phone-only booking and an overloaded front desk.</p>",
+      "solution_ar": "<p>تطبيق iOS وأندرويد للحجز والتذكير، ولوحة تحكم لإدارة المواعيد.</p>",
+      "solution_en": "<p>iOS and Android apps for booking and reminders, plus a scheduling dashboard.</p>",
+      "results_ar": "<p>أغلب الحجوزات صارت من التطبيق، وقلّت المواعيد الفائتة.</p>",
+      "results_en": "<p>Most bookings moved to the app and no-shows dropped.</p>",
+      "key_result_ar": "70% من الحجوزات عبر التطبيق",
+      "key_result_en": "70% of bookings in-app",
+      "project_url": null,
+      "cover_image": "clients/shifa-clinics-cover.svg",
+      "client_logo": "clients/shifa-clinics-logo.svg"
+    },
+    {
+      "slug": "anaqa-fashion",
+      "category": "web",
+      "sort_order": 4,
+      "featured": false,
+      "year": 2025,
+      "service_slugs": [
+        "web-development",
+        "performance-marketing"
+      ],
+      "client_name_ar": "متجر أناقة",
+      "client_name_en": "Anaqa Fashion",
+      "summary_ar": "متجر أزياء على سلة مع حملات أداء ورفع معدل التحويل.",
+      "summary_en": "A Salla fashion store with performance campaigns and conversion optimization.",
+      "challenge_ar": "<p>زيارات كثيرة ومبيعات قليلة.</p>",
+      "challenge_en": "<p>Plenty of visits but few sales.</p>",
+      "solution_ar": "<p>أعدنا تصميم المتجر وصفحات المنتجات، وضبطنا التتبع والحملات.</p>",
+      "solution_en": "<p>We redesigned the store and product pages and fixed tracking and campaigns.</p>",
+      "results_ar": "<p>ارتفع معدل التحويل وصارت الحملات مربحة.</p>",
+      "results_en": "<p>Conversion rate rose and campaigns became profitable.</p>",
+      "key_result_ar": "+120% مبيعات أونلاين",
+      "key_result_en": "+120% online sales",
+      "project_url": null,
+      "cover_image": "clients/anaqa-fashion-cover.svg",
+      "client_logo": "clients/anaqa-fashion-logo.svg"
+    },
+    {
+      "slug": "rawabi-academy",
+      "category": "branding",
+      "sort_order": 5,
+      "featured": false,
+      "year": 2025,
+      "service_slugs": [
+        "branding-ux"
+      ],
+      "client_name_ar": "أكاديمية روابي",
+      "client_name_en": "Rawabi Academy",
+      "summary_ar": "هوية بصرية كاملة لأكاديمية تدريب ناشئة.",
+      "summary_en": "A full visual identity for a new training academy.",
+      "challenge_ar": "<p>اسم جديد بدون هوية واضحة.</p>",
+      "challenge_en": "<p>A new name with no clear identity.</p>",
+      "solution_ar": "<p>شعار ونظام ألوان وخطوط ودليل هوية وتطبيقات مطبوعة ورقمية.</p>",
+      "solution_en": "<p>Logo, color and type system, brand guidelines, print and digital applications.</p>",
+      "results_ar": "<p>هوية متناسقة في كل نقاط التواصل.</p>",
+      "results_en": "<p>A consistent identity across every touchpoint.</p>",
+      "key_result_ar": "هوية كاملة في ٦ أسابيع",
+      "key_result_en": "Full identity in 6 weeks",
+      "project_url": null,
+      "cover_image": "clients/rawabi-academy-cover.svg",
+      "client_logo": "clients/rawabi-academy-logo.svg"
+    },
+    {
+      "slug": "sanad-logistics",
+      "category": "marketing",
+      "sort_order": 6,
+      "featured": false,
+      "year": 2024,
+      "service_slugs": [
+        "seo",
+        "performance-marketing"
+      ],
+      "client_name_ar": "سند للخدمات اللوجستية",
+      "client_name_en": "Sanad Logistics",
+      "summary_ar": "سيو وحملات قوقل لشركة شحن تخدم الشركات.",
+      "summary_en": "SEO and Google Ads for a B2B shipping company.",
+      "challenge_ar": "<p>اعتماد كامل على المبيعات المباشرة.</p>",
+      "challenge_en": "<p>Total reliance on direct sales.</p>",
+      "solution_ar": "<p>صفحات خدمات مستهدفة وحملات بحث على كلمات الشركات.</p>",
+      "solution_en": "<p>Targeted service pages and search campaigns on B2B keywords.</p>",
+      "results_ar": "<p>صار قوقل مصدر رئيسي لطلبات عروض الأسعار.</p>",
+      "results_en": "<p>Google became a main source of quote requests.</p>",
+      "key_result_ar": "3× طلبات عروض الأسعار",
+      "key_result_en": "3× quote requests",
+      "project_url": null,
+      "cover_image": "clients/sanad-logistics-cover.svg",
+      "client_logo": "clients/sanad-logistics-logo.svg"
+    }
+  ],
+  "stats": [
+    {
+      "sort_order": 1,
+      "value": 120,
+      "suffix": "+",
+      "label_ar": "مشروع منجز",
+      "label_en": "Projects delivered"
+    },
+    {
+      "sort_order": 2,
+      "value": 85,
+      "suffix": "+",
+      "label_ar": "عميل سعيد",
+      "label_en": "Happy clients"
+    },
+    {
+      "sort_order": 3,
+      "value": 6,
+      "suffix": "",
+      "label_ar": "سنوات خبرة",
+      "label_en": "Years of experience"
+    },
+    {
+      "sort_order": 4,
+      "value": 15,
+      "suffix": "M+",
+      "label_ar": "ريال ميزانيات إعلانية أدرناها",
+      "label_en": "SAR in ad spend managed"
+    }
+  ],
+  "why_us": [
+    {
+      "sort_order": 1,
+      "icon": "users",
+      "title_ar": "فريق واحد، مسؤول واحد",
+      "title_en": "One team, one owner",
+      "body_ar": "التسويق والتصميم والبرمجة عندنا، فما يضيع شي بين الأطراف.",
+      "body_en": "Marketing, design and code all in-house, so nothing falls through the cracks."
+    },
+    {
+      "sort_order": 2,
+      "icon": "chart-column",
+      "title_ar": "كل ريال محسوب",
+      "title_en": "Every riyal accounted for",
+      "body_ar": "تقارير شهرية بلغة بسيطة: وش صرفنا، وش رجع، ووش الخطوة الجاية.",
+      "body_en": "Plain-language monthly reports: what we spent, what came back, and what's next."
+    },
+    {
+      "sort_order": 3,
+      "icon": "map-pin",
+      "title_ar": "نفهم العميل السعودي",
+      "title_en": "We get the Saudi customer",
+      "body_ar": "نعرف وش يحرّكه ووين يقضي وقته، ونكلمه بلهجته.",
+      "body_en": "We know what moves them, where they spend time, and how they talk."
+    },
+    {
+      "sort_order": 4,
+      "icon": "zap",
+      "title_ar": "سرعة بدون تنازل",
+      "title_en": "Fast, without shortcuts",
+      "body_ar": "نسلّم في الوقت المتفق عليه، والجودة ما نتفاوض عليها.",
+      "body_en": "We deliver on time, and quality is never up for negotiation."
+    },
+    {
+      "sort_order": 5,
+      "icon": "messages-square",
+      "title_ar": "تواصل ما ينقطع",
+      "title_en": "Always reachable",
+      "body_ar": "قروب واتساب مباشر مع فريقك، ورد سريع على أي استفسار.",
+      "body_en": "A direct WhatsApp group with your team and fast replies to anything."
+    },
+    {
+      "sort_order": 6,
+      "icon": "shield-check",
+      "title_ar": "ملكك بالكامل",
+      "title_en": "Fully yours",
+      "body_ar": "الحسابات والأكواد والملفات كلها باسمك من أول يوم.",
+      "body_en": "Accounts, code and files are in your name from day one."
+    }
+  ],
+  "testimonials": [
+    {
+      "sort_order": 1,
+      "name_ar": "عبدالله القحطاني",
+      "name_en": "Abdullah Al-Qahtani",
+      "role_ar": "مدير التسويق",
+      "role_en": "Marketing Manager",
+      "company_ar": "قهوة النخلة",
+      "company_en": "Al Nakhla Coffee",
+      "quote_ar": "من أول شهر حسينا بالفرق، الفريق فاهم السوق ويتابع كل صغيرة وكبيرة.",
+      "quote_en": "We felt the difference from the first month. The team knows the market and follows up on every detail."
+    },
+    {
+      "sort_order": 2,
+      "name_ar": "نورة الشمري",
+      "name_en": "Noura Al-Shammari",
+      "role_ar": "المؤسسة",
+      "role_en": "Founder",
+      "company_ar": "متجر أناقة",
+      "company_en": "Anaqa Fashion",
+      "quote_ar": "صمموا المتجر وأداروا الإعلانات، والمبيعات صارت شي ثاني. أنصح فيهم وبقوة.",
+      "quote_en": "They designed the store and ran the ads, and sales transformed. Highly recommended."
+    },
+    {
+      "sort_order": 3,
+      "name_ar": "د. فهد العتيبي",
+      "name_en": "Dr. Fahad Al-Otaibi",
+      "role_ar": "المدير التنفيذي",
+      "role_en": "CEO",
+      "company_ar": "عيادات شفاء",
+      "company_en": "Shifa Clinics",
+      "quote_ar": "التطبيق خفف الضغط على الاستقبال بشكل واضح، والدعم بعد الإطلاق ممتاز.",
+      "quote_en": "The app clearly eased the load on our front desk, and post-launch support is excellent."
+    }
+  ],
+  "faqs": [
+    {
+      "sort_order": 1,
+      "page": "home",
+      "question_ar": "كم ياخذ وقت تصميم الموقع؟",
+      "question_en": "How long does a website take?",
+      "answer_ar": "الموقع التعريفي ياخذ عادة من ٣ إلى ٦ أسابيع، والمتاجر والأنظمة حسب حجمها. نعطيك جدول زمني واضح قبل ما نبدأ.",
+      "answer_en": "A company website usually takes 3–6 weeks; stores and systems depend on scope. You get a clear timeline before we start."
+    },
+    {
+      "sort_order": 2,
+      "page": "home",
+      "question_ar": "تشتغلون مع عملاء برا الرياض؟",
+      "question_en": "Do you work with clients outside Riyadh?",
+      "answer_ar": "أكيد، نخدم عملاء في كل مناطق المملكة والخليج، والاجتماعات أونلاين أو حضورية حسب راحتك.",
+      "answer_en": "Yes. We serve clients across Saudi Arabia and the Gulf, with online or in-person meetings."
+    },
+    {
+      "sort_order": 3,
+      "page": "home",
+      "question_ar": "تسوون متاجر على سلة وزد؟",
+      "question_en": "Do you build Salla and Zid stores?",
+      "answer_ar": "إيه، نصمم ونجهز متاجر سلة وزد، ونبني متاجر خاصة إذا احتجت مرونة أكثر.",
+      "answer_en": "Yes. We design and set up Salla and Zid stores, and build custom stores when you need more flexibility."
+    },
+    {
+      "sort_order": 4,
+      "page": "home",
+      "question_ar": "كيف أتابع نتائج الحملات؟",
+      "question_en": "How do I track campaign results?",
+      "answer_ar": "تجيك تقارير شهرية واضحة، ولوحة متابعة تشوف فيها الأرقام أول بأول.",
+      "answer_en": "You get clear monthly reports plus a live dashboard with your numbers."
+    },
+    {
+      "sort_order": 5,
+      "page": "home",
+      "question_ar": "وش طريقة الدفع؟",
+      "question_en": "What are the payment terms?",
+      "answer_ar": "غالباً دفعة مقدمة وباقي المبلغ على مراحل التسليم، وللخدمات الشهرية اشتراك شهري.",
+      "answer_en": "Usually an upfront payment with the rest tied to milestones; monthly services are billed monthly."
+    },
+    {
+      "sort_order": 6,
+      "page": "home",
+      "question_ar": "هل الاستشارة الأولى مجانية؟",
+      "question_en": "Is the first consultation free?",
+      "answer_ar": "إيه، أول جلسة مجانية نفهم فيها احتياجك ونقترح عليك الحل المناسب.",
+      "answer_en": "Yes. The first session is free; we learn your needs and suggest the right solution."
+    },
+    {
+      "sort_order": 7,
+      "page": "home",
+      "question_ar": "مين يملك الموقع والحسابات بعد التسليم؟",
+      "question_en": "Who owns the site and accounts after delivery?",
+      "answer_ar": "أنت. كل الحسابات والملفات والأكواد باسمك وملكك بالكامل.",
+      "answer_en": "You do. All accounts, files and code are fully yours."
+    },
+    {
+      "sort_order": 8,
+      "page": "home",
+      "question_ar": "تقدمون دعم بعد الإطلاق؟",
+      "question_en": "Do you offer support after launch?",
+      "answer_ar": "أكيد، عندنا باقات دعم وصيانة شهرية، وأول شهر بعد الإطلاق دعم مجاني.",
+      "answer_en": "Of course. We offer monthly support plans, and the first month after launch is free."
+    }
+  ],
+  "core_values": [
+    {
+      "sort_order": 1,
+      "icon": "eye",
+      "title_ar": "الشفافية",
+      "title_en": "Transparency",
+      "body_ar": "نوضح كل شي من البداية، بدون مفاجآت.",
+      "body_en": "Everything is clear from the start, no surprises."
+    },
+    {
+      "sort_order": 2,
+      "icon": "badge-check",
+      "title_ar": "الجودة",
+      "title_en": "Quality",
+      "body_ar": "التفاصيل الصغيرة هي اللي تفرق.",
+      "body_en": "The small details make the difference."
+    },
+    {
+      "sort_order": 3,
+      "icon": "lightbulb",
+      "title_ar": "الابتكار",
+      "title_en": "Innovation",
+      "body_ar": "نجرب ونطور ونستخدم أحدث الأدوات.",
+      "body_en": "We experiment, improve and use the latest tools."
+    },
+    {
+      "sort_order": 4,
+      "icon": "handshake",
+      "title_ar": "الشراكة",
+      "title_en": "Partnership",
+      "body_ar": "نجاحك هو نجاحنا، ونشتغل كأننا جزء من فريقك.",
+      "body_en": "Your success is ours; we work as part of your team."
+    }
+  ],
+  "industries": [
+    {
+      "sort_order": 1,
+      "icon": "shopping-bag",
+      "name_ar": "التجزئة والتجارة الإلكترونية",
+      "name_en": "Retail & e-commerce"
+    },
+    {
+      "sort_order": 2,
+      "icon": "building-2",
+      "name_ar": "العقار",
+      "name_en": "Real estate"
+    },
+    {
+      "sort_order": 3,
+      "icon": "heart-pulse",
+      "name_ar": "الرعاية الصحية",
+      "name_en": "Healthcare"
+    },
+    {
+      "sort_order": 4,
+      "icon": "coffee",
+      "name_ar": "المطاعم والمقاهي",
+      "name_en": "F&B and restaurants"
+    },
+    {
+      "sort_order": 5,
+      "icon": "graduation-cap",
+      "name_ar": "التعليم والتدريب",
+      "name_en": "Education & training"
+    },
+    {
+      "sort_order": 6,
+      "icon": "rocket",
+      "name_ar": "الشركات الناشئة",
+      "name_en": "Startups"
+    },
+    {
+      "sort_order": 7,
+      "icon": "landmark",
+      "name_ar": "موردو الجهات الحكومية",
+      "name_en": "Government suppliers"
+    }
+  ],
+  "process_steps": [
+    {
+      "sort_order": 1,
+      "step_no": 1,
+      "title_ar": "نفهم",
+      "title_en": "Discover",
+      "body_ar": "نجلس معك ونفهم مشروعك وأهدافك وجمهورك.",
+      "body_en": "We learn your business, goals and audience."
+    },
+    {
+      "sort_order": 2,
+      "step_no": 2,
+      "title_ar": "نخطط",
+      "title_en": "Plan",
+      "body_ar": "نبني خطة واضحة بالمهام والمدة والميزانية.",
+      "body_en": "A clear plan with tasks, timeline and budget."
+    },
+    {
+      "sort_order": 3,
+      "step_no": 3,
+      "title_ar": "ننفذ",
+      "title_en": "Build",
+      "body_ar": "نصمم ونبرمج ونطلق، وأنت معنا في كل مرحلة.",
+      "body_en": "We design, build and launch, with you at every stage."
+    },
+    {
+      "sort_order": 4,
+      "step_no": 4,
+      "title_ar": "نقيس ونطوّر",
+      "title_en": "Measure & improve",
+      "body_ar": "نتابع الأرقام ونحسّن باستمرار.",
+      "body_en": "We track the numbers and keep improving."
+    },
+    {
+      "sort_order": 5,
+      "step_no": 5,
+      "title_ar": "ندعم",
+      "title_en": "Support",
+      "body_ar": "نكمل معك بعد الإطلاق بدعم وصيانة.",
+      "body_en": "We stay with you after launch with support and maintenance."
+    }
+  ],
+  "packages": [
+    {
+      "sort_order": 1,
+      "highlighted": false,
+      "billing": "monthly",
+      "price": 2999,
+      "old_price": 3500,
+      "price_yearly": 29990,
+      "offer_ends_at": "2027-01-31",
+      "name_ar": "انطلاقة",
+      "name_en": "Launch",
+      "tagline_ar": "للمشاريع الجديدة اللي تبي تبدأ صح",
+      "tagline_en": "For new businesses that want to start right",
+      "badge_ar": "خصم 15%",
+      "badge_en": "15% off",
+      "features_ar": [
+        "إدارة حسابين في السوشال",
+        "12 تصميم شهرياً",
+        "إعداد حملة إعلانية واحدة",
+        "تقرير أداء شهري",
+        "دعم عبر واتساب"
+      ],
+      "features_en": [
+        "2 social accounts managed",
+        "12 designs per month",
+        "1 ad campaign set up",
+        "Monthly performance report",
+        "WhatsApp support"
+      ],
+      "gifts_ar": [
+        "تحليل مجاني لحساباتك",
+        "هوية سوشال (قوالب جاهزة)"
+      ],
+      "gifts_en": [
+        "Free audit of your accounts",
+        "Social media templates kit"
+      ],
+      "cta_label_ar": "ابدأ الحين",
+      "cta_label_en": "Start now"
+    },
+    {
+      "sort_order": 2,
+      "highlighted": true,
+      "billing": "monthly",
+      "price": 5999,
+      "old_price": 7999,
+      "price_yearly": 59990,
+      "offer_ends_at": "2027-01-31",
+      "name_ar": "نمو",
+      "name_en": "Growth",
+      "tagline_ar": "للشركات اللي تبي تضاعف مبيعاتها",
+      "tagline_en": "For companies ready to multiply sales",
+      "badge_ar": "وفّر 25%",
+      "badge_en": "Save 25%",
+      "features_ar": [
+        "إدارة 4 حسابات في السوشال",
+        "24 تصميم + 4 فيديو ريلز شهرياً",
+        "إدارة حملات على 3 منصات",
+        "تحسين SEO أساسي للموقع",
+        "لوحة متابعة للنتائج",
+        "اجتماع شهري للخطة"
+      ],
+      "features_en": [
+        "4 social accounts managed",
+        "24 designs + 4 reels per month",
+        "Ads on 3 platforms",
+        "Core SEO for your website",
+        "Results dashboard",
+        "Monthly planning meeting"
+      ],
+      "gifts_ar": [
+        "صفحة هبوط (Landing Page) مجاناً",
+        "جلسة تصوير منتجات",
+        "تحليل منافسين شامل"
+      ],
+      "gifts_en": [
+        "Free landing page",
+        "Product photo shoot",
+        "Full competitor analysis"
+      ],
+      "cta_label_ar": "أبي هذي الباقة",
+      "cta_label_en": "I want this one"
+    },
+    {
+      "sort_order": 3,
+      "highlighted": false,
+      "billing": "monthly",
+      "price": 11999,
+      "old_price": null,
+      "price_yearly": 119990,
+      "offer_ends_at": null,
+      "name_ar": "شراكة",
+      "name_en": "Partnership",
+      "tagline_ar": "فريق رقمي كامل لشركتك",
+      "tagline_en": "A full digital team for your company",
+      "badge_ar": "الأشمل",
+      "badge_en": "All-in",
+      "features_ar": [
+        "كل مميزات باقة نمو",
+        "محتوى وتصوير بلا حدود*",
+        "حملات على كل المنصات",
+        "SEO متقدم ومحتوى للمدونة",
+        "تطوير وتحسينات مستمرة للموقع",
+        "مدير حساب مخصص"
+      ],
+      "features_en": [
+        "Everything in Growth",
+        "Unlimited content & shoots*",
+        "Ads on every platform",
+        "Advanced SEO and blog content",
+        "Ongoing website improvements",
+        "Dedicated account manager"
+      ],
+      "gifts_ar": [
+        "موقع تعريفي مجاناً مع الاشتراك السنوي",
+        "هوية بصرية مصغّرة",
+        "أولوية في الدعم 24/7"
+      ],
+      "gifts_en": [
+        "Free company website with yearly plan",
+        "Mini brand identity",
+        "Priority 24/7 support"
+      ],
+      "cta_label_ar": "كلمنا عن شركتك",
+      "cta_label_en": "Tell us about your company"
+    }
+  ],
+  "team_members": [
+    {
+      "sort_order": 1,
+      "name_ar": "محمد السبيعي",
+      "name_en": "Mohammed Al-Subaie",
+      "role_ar": "المؤسس والرئيس التنفيذي",
+      "role_en": "Founder & CEO",
+      "photo": null,
+      "linkedin": "#"
+    },
+    {
+      "sort_order": 2,
+      "name_ar": "ريم الدوسري",
+      "name_en": "Reem Al-Dosari",
+      "role_ar": "مديرة التسويق",
+      "role_en": "Head of Marketing",
+      "photo": null,
+      "linkedin": "#"
+    },
+    {
+      "sort_order": 3,
+      "name_ar": "خالد الحربي",
+      "name_en": "Khalid Al-Harbi",
+      "role_ar": "مدير التطوير",
+      "role_en": "Head of Engineering",
+      "photo": null,
+      "linkedin": "#"
+    },
+    {
+      "sort_order": 4,
+      "name_ar": "سارة المطيري",
+      "name_en": "Sarah Al-Mutairi",
+      "role_ar": "مصممة تجربة المستخدم",
+      "role_en": "UX Designer",
+      "photo": null,
+      "linkedin": "#"
+    }
+  ],
+  "client_logos": [
+    {
+      "sort_order": 1,
+      "name": "Al Nakhla Coffee",
+      "logo": "clients/qahwat-alnakhla-logo.svg",
+      "url": null
+    },
+    {
+      "sort_order": 2,
+      "name": "Maskan Real Estate",
+      "logo": "clients/maskan-realestate-logo.svg",
+      "url": null
+    },
+    {
+      "sort_order": 3,
+      "name": "Shifa Clinics",
+      "logo": "clients/shifa-clinics-logo.svg",
+      "url": null
+    },
+    {
+      "sort_order": 4,
+      "name": "Anaqa Fashion",
+      "logo": "clients/anaqa-fashion-logo.svg",
+      "url": null
+    },
+    {
+      "sort_order": 5,
+      "name": "Rawabi Academy",
+      "logo": "clients/rawabi-academy-logo.svg",
+      "url": null
+    },
+    {
+      "sort_order": 6,
+      "name": "Sanad Logistics",
+      "logo": "clients/sanad-logistics-logo.svg",
+      "url": null
+    }
+  ],
+  "page_seo": [
+    {
+      "page_key": "home",
+      "noindex": false,
+      "og_image": null,
+      "meta_title_ar": "سولو | وكالة تسويق رقمي وتطوير برمجيات في الرياض",
+      "meta_title_en": "SOLO | Digital Marketing & Software Agency in Riyadh",
+      "meta_description_ar": "سولو وكالة تسويق رقمي وتطوير مواقع وتطبيقات في الرياض. حملات إعلانية، سيو، متاجر إلكترونية وحلول برمجية تكبّر مشروعك.",
+      "meta_description_en": "SOLO is a Riyadh digital marketing and software agency: ad campaigns, SEO, e-commerce, apps and custom software that grow your business."
+    },
+    {
+      "page_key": "services",
+      "noindex": false,
+      "og_image": null,
+      "meta_title_ar": "خدماتنا | سولو",
+      "meta_title_en": "Services | SOLO",
+      "meta_description_ar": "تسويق رقمي، سوشال ميديا، SEO، مواقع ومتاجر، تطبيقات جوال، هوية بصرية وحلول برمجية في الرياض.",
+      "meta_description_en": "Digital marketing, social media, SEO, websites, mobile apps, branding and custom software in Riyadh."
+    },
+    {
+      "page_key": "work",
+      "noindex": false,
+      "og_image": null,
+      "meta_title_ar": "أعمالنا | سولو",
+      "meta_title_en": "Our work | SOLO",
+      "meta_description_ar": "مشاريع ونتائج حققناها لعملائنا في التسويق والمواقع والتطبيقات والهوية.",
+      "meta_description_en": "Projects and results we've delivered in marketing, web, apps and branding."
+    },
+    {
+      "page_key": "about",
+      "noindex": false,
+      "og_image": null,
+      "meta_title_ar": "من نحن | سولو",
+      "meta_title_en": "About us | SOLO",
+      "meta_description_ar": "تعرّف على سولو: رؤيتنا ورسالتنا وقيمنا والفريق اللي يشتغل على مشروعك.",
+      "meta_description_en": "Meet SOLO: our vision, mission, values and the team behind your project."
+    },
+    {
+      "page_key": "contact",
+      "noindex": false,
+      "og_image": null,
+      "meta_title_ar": "تواصل معنا | سولو",
+      "meta_title_en": "Contact us | SOLO",
+      "meta_description_ar": "احجز استشارة مجانية مع سولو في الرياض. اتصل أو راسلنا واتساب أو عبّ النموذج.",
+      "meta_description_en": "Book a free consultation with SOLO in Riyadh. Call, WhatsApp or fill in the form."
+    },
+    {
+      "page_key": "privacy",
+      "noindex": false,
+      "og_image": null,
+      "meta_title_ar": "سياسة الخصوصية | سولو",
+      "meta_title_en": "Privacy policy | SOLO",
+      "meta_description_ar": "كيف تجمع سولو بياناتك وتستخدمها وتحميها.",
+      "meta_description_en": "How SOLO collects, uses and protects your data."
+    },
+    {
+      "page_key": "packages",
+      "noindex": false,
+      "og_image": null,
+      "meta_title_ar": "الباقات والأسعار | سولو",
+      "meta_title_en": "Packages & Pricing | SOLO",
+      "meta_description_ar": "باقات تسويق رقمي وإدارة سوشال ميديا وحملات إعلانية بأسعار واضحة وعروض وهدايا مع كل باقة. ادفع سنوي ووفّر شهرين.",
+      "meta_description_en": "Digital marketing, social media and ads packages with clear pricing, offers and gifts. Pay yearly and get 2 months free."
+    }
+  ],
+  "pain_points": [
+    {
+      "sort_order": 1,
+      "icon": "trending-down",
+      "problem_ar": "تصرف على الإعلانات وما تشوف مبيعات",
+      "problem_en": "You spend on ads but see no sales",
+      "solution_ar": "نضبط التتبع والاستهداف، وكل ريال تصرفه نعرف وش رجّع لك.",
+      "solution_en": "We fix tracking and targeting, so you know what every riyal brings back."
+    },
+    {
+      "sort_order": 2,
+      "icon": "search-x",
+      "problem_ar": "موقعك ما يطلع في قوقل",
+      "problem_en": "Your site doesn't show up on Google",
+      "solution_ar": "سيو تقني ومحلي يحطك قدام العميل وقت ما يدوّر عليك.",
+      "solution_en": "Technical and local SEO that puts you in front of customers right when they search."
+    },
+    {
+      "sort_order": 3,
+      "icon": "puzzle",
+      "problem_ar": "وكالة للتسويق ومبرمج ثاني… ولا أحد يفهم الثاني",
+      "problem_en": "One agency for marketing, another dev, and nobody's aligned",
+      "solution_ar": "فريق واحد للتسويق والتقنية، يعني مسؤول واحد عن النتيجة.",
+      "solution_en": "One team for marketing and tech, so one party owns the result."
+    },
+    {
+      "sort_order": 4,
+      "icon": "snail",
+      "problem_ar": "موقع بطيء وتصميم قديم يطفّش العميل",
+      "problem_en": "A slow, dated site that drives customers away",
+      "solution_ar": "مواقع سريعة وتصاميم حديثة تخلي الزائر يكمل لين يشتري.",
+      "solution_en": "Fast sites and modern design that keep visitors going until they buy."
+    }
+  ]
+}

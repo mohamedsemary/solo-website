@@ -1,0 +1,29 @@
+---
+import SectionHead from '../SectionHead.astro';
+import Icon from '../Icon.astro';
+import type { Lang } from '../../i18n/ui';
+import { type Section, getValues, pick } from '../../lib/content';
+interface Props { lang: Lang; section: Section }
+const { lang, section } = Astro.props;
+const values = await getValues();
+---
+<section id="vision" class="section">
+  <div class="container-x">
+    <div class="grid gap-10 lg:grid-cols-2 lg:items-center">
+      <SectionHead eyebrow={lang === 'ar' ? 'رؤيتنا' : 'Our vision'} title={pick(section, 'title', lang)} subtitle={pick(section, 'subtitle', lang)} />
+      <div class="card reveal relative overflow-hidden p-8 prose-solo text-lg">
+        <span class="absolute -end-6 -top-6 h-24 w-24 rotate-[-30deg] border-t-[10px] border-accent/20" aria-hidden="true"></span>
+        <Fragment set:html={pick(section, 'body', lang)} />
+      </div>
+    </div>
+    <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {values.map((v) => (
+        <li class="card reveal p-6">
+          <Icon name={v.icon} size={24} class="text-accent" />
+          <h3 class="mt-4 font-bold">{pick(v, 'title', lang)}</h3>
+          <p class="mt-1.5 text-[var(--fg-muted)]">{pick(v, 'body', lang)}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

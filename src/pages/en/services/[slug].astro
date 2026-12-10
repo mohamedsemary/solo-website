@@ -1,0 +1,10 @@
+---
+import View from '../../../views/ServiceView.astro';
+import { getServices, type Service } from '../../../lib/content';
+export async function getStaticPaths() {
+  const services = await getServices();
+  return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+}
+const { service } = Astro.props as { service: Service };
+---
+<View lang="en" service={service} />
